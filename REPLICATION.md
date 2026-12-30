@@ -397,28 +397,28 @@ What is disputed is a test, a label or a measurement command, not an observed be
 
 A reviewer raised these and they were not fixed within the allowed rounds. They are open, not resolved, and are listed here as known limitations.
 
-- F1-4:F1 (important) repo/src/amem/language/replies.py:50 Appendix B.1 asks for at least three keywords and three tags. This validator accepts one of each, so the batch does not fully fix Appendix B.1 “Format the response as a JSON object: { "keywords": [ // several …”. No numbered recorded choice permits fewer.
-- F1-4:F2 (important) repo/src/amem/language/replies.py:89 A reply with should_evolve=true and actions=[] passes validation, then performs no evolution. Checking that the field is present does not ensure the decision names an action.
-- F1-4:F3 (important) repo/src/amem/language/replies.py:80 Appendix B.3 “Return your decision in JSON format with the following structure: {{ "should_evolve": …” remains open: with should_evolve=true and actions present, the parser still accepts replies missing suggested_connections, tags_to_update, new_context_neighborhood, or new_tags_neighborhood, although Appendix B.3 prints those fields in i…
+- (important) src/amem/language/replies.py:50 Appendix B.1 asks for at least three keywords and three tags. This validator accepts one of each, so the batch does not fully fix Appendix B.1 “Format the response as a JSON object: { "keywords": [ // several …”. No numbered recorded choice permits fewer.
+- (important) src/amem/language/replies.py:89 A reply with should_evolve=true and actions=[] passes validation, then performs no evolution. Checking that the field is present does not ensure the decision names an action.
+- (important) src/amem/language/replies.py:80 Appendix B.3 “Return your decision in JSON format with the following structure: {{ "should_evolve": …” remains open: with should_evolve=true and actions present, the parser still accepts replies missing suggested_connections, tags_to_update, new_context_neighborhood, or new_tags_neighborhood, although Appendix B.3 prints those fields in its JSON struc…
 
 ## Known limitations (minor review findings left as they are)
 
 The last independent code review rated these minor: they do not lose or corrupt data, so they were recorded instead of fixed. Each line gives the place, what happens and the suggested fix.
 
-- `A12` src/amem/settings/config.py:82: model names of Table 8 and of the providers differ, and an unknown name gives 10 silently (suggested fix: log or add aliases)
-- `A13` src/amem/memory/agentic_memory.py:297: usage misses calls whose reply the provider rejects (suggested fix: carry token counts on the error)
-- `A15` src/amem/memory/agentic_memory.py:281: AgenticMemory also holds replay, accounting, logging and vector checks (suggested fix: move them to a private module)
+- src/amem/settings/config.py:82: model names of Table 8 and of the providers differ, and an unknown name gives 10 silently (suggested fix: log or add aliases)
+- src/amem/memory/agentic_memory.py:297: usage misses calls whose reply the provider rejects (suggested fix: carry token counts on the error)
+- src/amem/memory/agentic_memory.py:281: AgenticMemory also holds replay, accounting, logging and vector checks (suggested fix: move them to a private module)
 
 Minor findings of that review that the implementer fixed later:
 
-- `A7` src/amem/memory/_note_collection.py:75: a link to a note that is not in the store makes retrieve fail with KeyError → links to notes that are not in the store are passed over
-- `A8` src/amem/stores/sqlite_store.py:173: a damaged row raises JSONDecodeError and not StoreError → a damaged row raises StoreError that names the note, with a test
-- `A9` src/amem/memory/agentic_memory.py:165: the replies of a failed add are kept in one slot that the next add overwrites → replies of unfinished adds are kept per interaction, up to a limit
-- `A10` src/amem/memory/agentic_memory.py:173: after a crash between commit and return the caller cannot tell and adds the interaction twice → the README says that a crash right after storing can lead to a second copy
-- `A11` src/amem/memory/agentic_memory.py:258: a new variant needs edits in two files and forgetting one is silent → one table in the settings maps each variant to its steps
-- `A14` src/amem/memory/_note_changes.py:49: unknown link ids and actions vanish without a log line → unknown link ids and actions without an effect are logged
-- `A16` src/amem/metrics/semantic.py:29: the check of encoder output exists twice with different rules → all callers use one check of the encoder's output
-- `A17` .github/workflows/ci.yml:24: CI does not run the store checks with several processes → CI runs the check with several writers
+- src/amem/memory/_note_collection.py:75: a link to a note that is not in the store makes retrieve fail with KeyError → links to notes that are not in the store are passed over
+- src/amem/stores/sqlite_store.py:173: a damaged row raises JSONDecodeError and not StoreError → a damaged row raises StoreError that names the note, with a test
+- src/amem/memory/agentic_memory.py:165: the replies of a failed add are kept in one slot that the next add overwrites → replies of unfinished adds are kept per interaction, up to a limit
+- src/amem/memory/agentic_memory.py:173: after a crash between commit and return the caller cannot tell and adds the interaction twice → the README says that a crash right after storing can lead to a second copy
+- src/amem/memory/agentic_memory.py:258: a new variant needs edits in two files and forgetting one is silent → one table in the settings maps each variant to its steps
+- src/amem/memory/_note_changes.py:49: unknown link ids and actions vanish without a log line → unknown link ids and actions without an effect are logged
+- src/amem/metrics/semantic.py:29: the check of encoder output exists twice with different rules → all callers use one check of the encoder's output
+- .github/workflows/ci.yml:24: CI does not run the store checks with several processes → CI runs the check with several writers
 
 Production checks (each must print measured values):
 

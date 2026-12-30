@@ -165,7 +165,7 @@ def test_flow_config_semantic_evolved_note_enters_the_top_k(variant, evolves):
 def test_flow_prompts_overlap_appendix_b4_example(tmp_path, prediction, reference, f1, bleu, rouge_2_score):
     """Appendix B.4 "memory context: The main topic is the speaker", stored and opened again.
 
-    Prompt layouts: our decision. Words of the scores: our decision, beta: #12.
+    Prompt layouts: our decision. Words of the scores and beta: our decision.
     """
     from amem.metrics.overlap import bleu_1, f1_score, rouge_2, rouge_l
     from amem.stores.sqlite_store import SqliteNoteStore, migrate
