@@ -10,17 +10,17 @@ amem is a memory for language model agents. It writes a note for every interacti
 
 ## Results
 
-**The paper's main claim, that the memory gives accurate answers while reading little, did not show in our measurement.** By default, this code is about as accurate as the paper reports, but it reads 11 times as many tokens. When limited to about the paper's token count, it scores 31.0, against 39.1 in the paper.
+**The paper's main claim, that the memory gives accurate answers while reading little, did not show in our measurement.** On questions with an answer, this code by default scores about as high as the paper reports, but it reads 11 times as many tokens. When limited to about the paper's token count, it scores 31.0, against 39.1 in the paper.
 
 | Compared with other methods | F1, 389 questions with an answer | F1, 111 questions without one | Input tokens per question |
 |---|---|---|---|
-| Paper: its memory | 39.1 | 50.0 | 2,520 |
-| Paper: no memory, whole conversation in the prompt | 29.9 | 69.2 | 16,910 |
+| Paper: its memory | 39.1 |  | 2,520 |
+| Paper: no memory, whole conversation in the prompt | 29.9 |  | 16,910 |
 | **This memory, default** | 40.3 | 35.2 | 28,181 |
 | Our run: no memory, whole conversation in the prompt | 32.9 | 28.0 | 16,145 |
 | The authors' code | 35.5 | 45.9 | 11,582 |
 
-- **On questions with an answer, the default scored highest of the three setups that we ran for this table.** It scored 7.3 points above the whole conversation (95% interval +4.6 to +10.0) and 4.8 above the authors' code (+1.8 to +7.7). It also read the most. On questions without an answer, it scored lower than the authors' code: 35.2 against 45.9.
+- **On questions with an answer, the default scored highest of the three setups that we ran for this table.** It scored 7.3 points above the whole conversation (95% interval +4.6 to +10.0) and 4.8 above the authors' code (+1.8 to +7.7). It also read the most. On questions without an answer, it scored lower than the authors' code: 35.2 against 45.9. The paper's two cells for these questions are empty because they cannot be compared: its evaluation counted a false answer as correct, and we count "not mentioned" as correct ([scores in both ways](MEASUREMENTS.md#questions-without-an-answer)).
 
 | When it reads less | F1, 389 questions with an answer | F1, 111 questions without one | Input tokens per question |
 |---|---|---|---|
@@ -31,7 +31,7 @@ amem is a memory for language model agents. It writes a note for every interacti
 This table is from a different day than the first one. We asked the same memory the same questions again, and the default scored 2.4 points higher than in the first table.
 - **The default reads so much because it adds every linked note.** That is about 204 notes, on top of the 40 to 50 that match the question. The paper names no limit on linked notes. The authors' code has one, which leaves about 85.
 - **With that limit, the score drops by 4.2 points** (-6.6 to -1.9). With the limit and only 10 matching notes, it drops by 11.6 (-14.6 to -8.6). Part of the high score therefore comes from reading more.
-- **Reading more makes the memory worse at saying that there is no answer.** It scores 35.2 by default and 57.6 with 10 notes.
+- **Reading more makes the memory worse at saying that there is no answer.** For these questions, the model chooses between "not mentioned in the conversation" and a plausible false answer. By default, it gave the false answer to 73 of the 111 questions and said "not mentioned" for only 38. With 10 notes, it said so for 64.
 - Against the first table, which is from a different day: with the limit, the memory reads 8% less than the whole conversation on average and scores 5.5 points higher (+2.9 to +8.1). It scores 2.9 above the authors' code, but that interval includes 0 (-0.1 to +5.9). The default alone moved by 2.4 points between the two days.
 
 - **Models:** we used `gpt-4o-mini`. The paper uses GPT-4o-mini, GPT-4o, Qwen2.5, Llama 3.2. The paper's rows are for GPT-4o-mini, so a different model hardly explains the gap to the paper. However, the paper does not give the version. We did not measure its other models. No model grades the answers. How capable the model is can affect the results.

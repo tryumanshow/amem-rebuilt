@@ -41,17 +41,19 @@ results.
 
 | F1 | Single hop (187) | Multi hop (80) | Temporal (96) | Open domain (26) | No answer (111) | Tokens per question |
 |---|---|---|---|---|---|---|
-| Memory, in the paper | 44.65 | 27.02 | 45.85 | 12.14 | 50.03 | 2,520 |
+| Memory, in the paper | 44.65 | 27.02 | 45.85 | 12.14 | | 2,520 |
 | This memory, 2026-12-28 | 44.7 | 26.6 | 47.9 | 21.9 | 35.2 | 28,181 |
 | The authors' code, 2026-12-28 | 36.1 | 26.6 | 45.8 | 19.8 | 45.9 | 11,582 |
-| Whole conversation, in the paper | 40.36 | 25.02 | 18.41 | 12.04 | 69.23 | 16,910 |
+| Whole conversation, in the paper | 40.36 | 25.02 | 18.41 | 12.04 | | 16,910 |
 | Whole conversation, 2026-12-28 | 38.1 | 22.4 | 35.3 | 19.1 | 28.0 | 16,145 |
 
 The numbers in brackets are our questions. Weighted by the first four, the paper's memory scores 39.1 and its whole conversation 29.9.
 
 **The paper's main claim did not show here.** The default reads 11.2 times the paper's tokens for a similar F1. With `official_links` and
-k = 10 it reads 3,476 tokens, 1.4 times the paper's, and scores 31.0. On the questions without an answer the default is 15 points lower
-than the paper.
+k = 10 it reads 3,476 tokens, 1.4 times the paper's, and scores 31.0.
+
+The paper's scores for the questions without an answer, 50.03 and 69.23, are not in this table. They were scored the opposite way, so they
+cannot be compared with ours. The next section has both ways side by side.
 
 The model has the same name, so a difference between models hardly explains the gap. We do not know what does. These conditions differ or are
 not known:
@@ -60,6 +62,35 @@ not known:
 - We asked for `gpt-4o-mini-2024-07-18`. The paper names GPT-4o-mini without a version.
 - We include every linked note. The paper does not say how many it includes, or how it counts the tokens.
 - The answering prompt comes from the authors' code, because the paper prints none.
+
+## Questions without an answer
+
+For these 111 questions the answer is not in the conversation. The model is shown two choices: "Not mentioned in the conversation" and a
+plausible false answer from the dataset. We count "not mentioned" as correct.
+
+The evaluation behind the paper's numbers counted the false answer as correct. The authors say so in the `reference()` function of
+[load_dataset.py](https://github.com/WujiangXu/A-mem/blob/f9a173dec325d84fcc97e7828775c7b241c33466/load_dataset.py#L27-L34), and their earlier
+code scored that way. The question came up in issues [8](https://github.com/WujiangXu/A-mem/issues/8) and
+[29](https://github.com/WujiangXu/A-mem/issues/29) of their repository.
+
+These are the recorded answers of both days, scored in both ways. No question was asked again.
+
+| | Said "not mentioned" | Gave the false answer | F1, "not mentioned" is correct | F1, the false answer is correct |
+|---|---|---|---|---|
+| Memory, in the paper | | | | 50.03 |
+| Whole conversation, in the paper | | | | 69.23 |
+| This memory, 2026-12-28 | 38 | 73 | 35.2 | 67.5 |
+| The authors' code, 2026-12-28 | 51 | 60 | 45.9 | 58.2 |
+| Whole conversation, 2026-12-28 | 30 | 81 | 28.0 | 74.6 |
+| No limit (default), 2026-12-30 | 38 | 73 | 35.2 | 67.5 |
+| `fidelity="official_links"`, 2026-12-30 | 45 | 65 | 41.4 | 61.3 |
+| `fidelity="official_links"`, k = 10, 2026-12-30 | 64 | 45 | 57.6 | 44.6 |
+
+- **In the last column, a higher score is not better.** It rises when the model gives more false answers. The default scores 17.5 points above
+  the paper's memory there, which means that its answers match the false ones more often.
+- Some replies said "not mentioned" and also gave the false answer. They count as "not mentioned": one each in the four rows of this memory,
+  and three for the authors' code. One answer with the limit and two with k = 10 were neither of the two choices.
+- F1 compares words, so an answer can score above 0 for sharing a word such as "in". That is why the F1 is not the share of correct answers.
 
 ## With a limit on linked notes
 
