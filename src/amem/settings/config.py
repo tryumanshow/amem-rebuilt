@@ -1,5 +1,6 @@
 """Constants of the paper and the settings of a memory."""
 
+import logging
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Literal, get_args
@@ -15,6 +16,8 @@ __all__ = [
     "Variant",
     "retrieval_k",
 ]
+
+logger = logging.getLogger(__name__)
 
 Category = Literal["multi_hop", "temporal", "open_domain", "single_hop", "adversarial"]
 Variant = Literal["full", "without_evolution", "without_links_and_evolution"]
@@ -89,7 +92,7 @@ def retrieval_k(model_name: str, category: Category) -> int:
         category: Question category.
 
     Returns:
-        The k of Table 8, or 10 for a model or category the table does not list.
+        The k of Table 8, or 10 for a model or category the table does not list. An unlisted model logs a warning.
 
     Raises:
         TypeError: If `model_name` or `category` is not text.
@@ -101,6 +104,7 @@ def retrieval_k(model_name: str, category: Category) -> int:
     for listed_name, k_by_category in RETRIEVAL_K.items():
         if listed_name.lower() == model_name.strip().lower():
             return k_by_category.get(category, DEFAULT_K)
+    logger.warning("%r is not a model name of Table 8 (%s): k is %d", model_name, ", ".join(RETRIEVAL_K), DEFAULT_K)
     return DEFAULT_K
 
 

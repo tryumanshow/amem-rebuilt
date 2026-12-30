@@ -119,7 +119,7 @@ It runs without a key or network access. It stores three conversation turns in a
 - `retrieval_k(model_name, category)` returns the k from Table 8.
 - `MemorySettings(variant=...)` turns off evolution, or both links and evolution, as in the ablation in Table 3.
 - `amem.metrics` implements the scores from Appendix A.2: F1, BLEU-1, ROUGE-L, ROUGE-2, METEOR and SBERT similarity.
-- `retrieval_k` knows only the model names in Table 8, such as `GPT-4o-mini`. Any other name returns 10.
+- `retrieval_k` knows only the model names in Table 8, such as `GPT-4o-mini`. Any other name returns 10 and logs a warning.
 - If another process adds a note in the meantime, `add` starts again with the current notes. Replies that still fit are not requested twice.
 - Settings can change between two runs on one store. They affect how new notes are made, not how old ones are read.
 - The paper does not define forgetting. `delete(note_id)` removes a wrong note and the links to it, but changes that note already made to other notes stay.

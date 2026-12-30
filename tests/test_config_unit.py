@@ -1,3 +1,5 @@
+import logging
+
 import pytest
 
 from amem.settings.config import MemorySettings, retrieval_k
@@ -13,6 +15,14 @@ def test_unlisted_model_or_category_uses_ten() -> None:
     assert retrieval_k("GPT-4o", "history") == 10  # type: ignore[arg-type]
     assert retrieval_k("some-other-model", "single_hop") == 10
     assert MemorySettings().neighbor_count == 10
+
+
+def test_unlisted_model_is_named_in_a_warning(caplog: pytest.LogCaptureFixture) -> None:
+    retrieval_k("GPT-4o", "temporal")
+    assert caplog.records == []
+    retrieval_k("gpt-4o-2030-01-01", "temporal")
+    assert [record.levelno for record in caplog.records] == [logging.WARNING]
+    assert "gpt-4o-2030-01-01" in caplog.text
 
 
 def test_prod_validation_settings() -> None:
