@@ -75,14 +75,11 @@ class ClaudeCodeModel:
         if not isinstance(report, dict) or done.returncode or report.get("is_error"):
             shown = report.get("result") if isinstance(report, dict) else done.stderr or done.stdout
             raise ModelCallError(f"claude failed for {self._model_name}: {str(shown)[:SHOWN_CHARACTERS]}")
-        reply = report.get("structured_output")
-        if not isinstance(reply, dict):
-            raise ModelReplyError(f"{self._model_name} gave no reply in the asked form: {report.get('stop_reason')}")
         usage = report.get("usage") or {}
         read = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
-        return ModelReply(
-            json.dumps(reply, ensure_ascii=False),
-            self._model_name,
-            sum(usage.get(name) or 0 for name in read),
-            usage.get("output_tokens") or 0,
-        )
+        input_tokens, output_tokens = sum(usage.get(name) or 0 for name in read), usage.get("output_tokens") or 0
+        reply = report.get("structured_output")
+        if not isinstance(reply, dict):
+            problem = f"{self._model_name} gave no reply in the asked form: {report.get('stop_reason')}"
+            raise ModelReplyError(problem, input_tokens, output_tokens)
+        return ModelReply(json.dumps(reply, ensure_ascii=False), self._model_name, input_tokens, output_tokens)

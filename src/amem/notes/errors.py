@@ -12,7 +12,18 @@ class ModelCallError(AmemError):
 
 
 class ModelReplyError(AmemError):
-    """The language model answered, but the reply is empty, cut off or not in the asked form."""
+    """The language model answered, but the reply is empty, cut off or not in the asked form.
+
+    Attributes:
+        input_tokens: Tokens read for the rejected reply, 0 if they are not known.
+        output_tokens: Tokens written for it, 0 if they are not known.
+    """
+
+    def __init__(self, message: str, input_tokens: int = 0, output_tokens: int = 0) -> None:
+        """Say what is wrong with the reply and, if the service told it, what the reply cost."""
+        super().__init__(message)
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
 
 
 class EncoderError(AmemError):

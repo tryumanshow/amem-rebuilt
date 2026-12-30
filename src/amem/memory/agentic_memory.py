@@ -24,7 +24,7 @@ from amem.language.replies import (
 from amem.memory._note_changes import evolve_notes, link_notes
 from amem.memory._note_collection import NoteCollection
 from amem.notes._checks import check_count, check_text
-from amem.notes.errors import AmemError, EncoderError, ModelCallError, StoreConflictError, StoreError
+from amem.notes.errors import AmemError, EncoderError, ModelCallError, ModelReplyError, StoreConflictError, StoreError
 from amem.notes.note import Note, embedding_text
 from amem.notes.similarity import cosine_similarity
 from amem.settings.config import DEFAULT_K, MemorySettings
@@ -73,7 +73,7 @@ class Answer:
 
 @dataclass(frozen=True)
 class TokenUsage:
-    """Model calls of one memory object so far.
+    """Model calls of one memory object so far, those with a rejected reply included.
 
     Attributes:
         calls: Number of calls.
@@ -392,18 +392,16 @@ class AgenticMemory:
         started = perf_counter()
         try:
             reply = self._model.complete(ModelRequest(step, prompt, note_ids, response_schema(reply_type)))
+        except ModelReplyError as error:
+            self._count_call(error.input_tokens, error.output_tokens)
+            raise
         except AmemError:
             raise
         except Exception as error:
             raise ModelCallError(f"the model failed in the step {step}: {error}") from error
         if not isinstance(reply, ModelReply):
             raise ModelCallError(f"the model must return a ModelReply, not {type(reply).__name__}")
-        with self._state_lock:
-            self._usage = TokenUsage(
-                self._usage.calls + 1,
-                self._usage.input_tokens + reply.input_tokens,
-                self._usage.output_tokens + reply.output_tokens,
-            )
+        self._count_call(reply.input_tokens, reply.output_tokens)
         logger.info(
             "step=%s model=%s input_tokens=%d output_tokens=%d seconds=%.3f",
             step,
@@ -413,6 +411,15 @@ class AgenticMemory:
             perf_counter() - started,
         )
         return reply.text
+
+    def _count_call(self, input_tokens: int, output_tokens: int) -> None:
+        """Add one answered call to the usage."""
+        with self._state_lock:
+            self._usage = TokenUsage(
+                self._usage.calls + 1,
+                self._usage.input_tokens + input_tokens,
+                self._usage.output_tokens + output_tokens,
+            )
 
     def _refresh(self) -> NoteCollection:
         """Read the store again if another object or process has written to it."""

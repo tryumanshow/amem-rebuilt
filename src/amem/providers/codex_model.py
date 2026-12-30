@@ -92,7 +92,8 @@ class CodexModel:
         events = _read_events(done.stdout)
         if done.returncode:
             raise ModelCallError(f"codex failed for {self._model_name}: {_describe_failure(events, done.stderr)}")
-        if not text.strip():
-            raise ModelReplyError(f"the reply of {self._model_name} is empty")
         usage: dict[str, int] = next((event["usage"] for event in reversed(events) if event.get("usage")), {})
-        return ModelReply(text, self._model_name, usage.get("input_tokens") or 0, usage.get("output_tokens") or 0)
+        input_tokens, output_tokens = usage.get("input_tokens") or 0, usage.get("output_tokens") or 0
+        if not text.strip():
+            raise ModelReplyError(f"the reply of {self._model_name} is empty", input_tokens, output_tokens)
+        return ModelReply(text, self._model_name, input_tokens, output_tokens)

@@ -51,29 +51,36 @@ def read_completion(completion: Any, model_name: str) -> ModelReply:
     Raises:
         ModelReplyError: If there is no choice, or the reply is declined, filtered, cut off, empty or malformed.
     """
-    choices = getattr(completion, "choices", None)
-    if not choices:
-        raise ModelReplyError(f"{model_name} returned no choice")
-    choice = choices[0]
-    message = getattr(choice, "message", None)
-    refusal = getattr(message, "refusal", None)
-    if refusal:
-        raise ModelReplyError(f"{model_name} declined: {refusal}")
-    finish_reason = getattr(choice, "finish_reason", None)
-    if finish_reason in ("length", "content_filter"):
-        raise ModelReplyError(f"the reply of {model_name} is incomplete: {finish_reason}")
-    text = getattr(message, "content", None)
-    if text is not None and not isinstance(text, str):
-        raise ModelReplyError(f"the reply of {model_name} is no text: {type(text).__name__}")
-    if not (text or "").strip():
-        raise ModelReplyError(f"the reply of {model_name} is empty")
     usage = getattr(completion, "usage", None)
+    input_tokens = getattr(usage, "prompt_tokens", None) or 0
+    output_tokens = getattr(usage, "completion_tokens", None) or 0
+    problem = _find_problem(completion)
+    if problem:
+        raise ModelReplyError(f"{model_name} gave no usable reply: {problem}", input_tokens, output_tokens)
     try:
         return ModelReply(
-            text=text or "",
+            text=completion.choices[0].message.content,
             model_name=getattr(completion, "model", None) or model_name,
-            input_tokens=getattr(usage, "prompt_tokens", None) or 0,
-            output_tokens=getattr(usage, "completion_tokens", None) or 0,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
         )
     except (TypeError, ValueError) as error:
         raise ModelReplyError(f"the reply of {model_name} is malformed: {error}") from error
+
+
+def _find_problem(completion: Any) -> str:
+    """Say why a chat completion holds no usable text, or return an empty text."""
+    choices = getattr(completion, "choices", None)
+    if not choices:
+        return "no choice"
+    message = getattr(choices[0], "message", None)
+    refusal = getattr(message, "refusal", None)
+    if refusal:
+        return f"declined: {refusal}"
+    finish_reason = getattr(choices[0], "finish_reason", None)
+    if finish_reason in ("length", "content_filter"):
+        return f"incomplete: {finish_reason}"
+    text = getattr(message, "content", None)
+    if text is not None and not isinstance(text, str):
+        return f"no text: {type(text).__name__}"
+    return "" if (text or "").strip() else "empty"

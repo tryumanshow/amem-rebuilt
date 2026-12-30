@@ -7,9 +7,10 @@ import numpy as np
 import pytest
 
 from amem import AgenticMemory, MemorySettings, SqliteNoteStore
-from amem.language.contracts import ModelRequest
+from amem.language.contracts import ModelReply, ModelRequest
 from amem.language.prompts import EVOLUTION_KEYWORDS_INSTRUCTION, LINK_REPLY_INSTRUCTION, analysis_prompt
 from amem.language.scripted import ScriptedModel, WordHashEncoder
+from amem.memory.agentic_memory import TokenUsage
 from amem.notes.errors import EncoderError, ModelCallError, ModelReplyError, StoreConflictError, StoreError
 from amem.notes.note import Note
 from amem.stores.note_store import InMemoryNoteStore
@@ -171,6 +172,17 @@ def test_unreadable_reply_stores_nothing() -> None:
     with pytest.raises(ModelReplyError):
         memory.add("red apple", "noon")
     assert memory.notes == ()
+
+
+def test_usage_counts_a_reply_that_the_provider_rejects() -> None:
+    class RefusingModel:
+        def complete(self, request: ModelRequest) -> ModelReply:
+            raise ModelReplyError("declined", input_tokens=30, output_tokens=4)
+
+    memory = AgenticMemory(RefusingModel(), WordHashEncoder())
+    with pytest.raises(ModelReplyError, match="declined"):
+        memory.add("red apple", "noon")
+    assert memory.usage == TokenUsage(calls=1, input_tokens=30, output_tokens=4)
 
 
 def test_write_by_another_object_during_an_add_starts_it_again() -> None:

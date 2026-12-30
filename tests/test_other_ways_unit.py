@@ -48,8 +48,9 @@ def test_claude_api_gets_the_schema_and_counts_cached_tokens() -> None:
 @pytest.mark.parametrize("stop_reason", ["refusal", "max_tokens", "schema_enforcement_failed"])
 def test_claude_api_reply_that_is_not_complete_is_an_error(stop_reason: str) -> None:
     answer = make_message(stop_reason=stop_reason)
-    with run_chat_server((200, answer)) as server, pytest.raises(ModelReplyError, match=stop_reason):
+    with run_chat_server((200, answer)) as server, pytest.raises(ModelReplyError, match=stop_reason) as caught:
         make_anthropic(server.url).complete(REQUEST)
+    assert (caught.value.input_tokens, caught.value.output_tokens) == (12, 6)
     with run_chat_server((200, make_message(" "))) as server, pytest.raises(ModelReplyError):
         make_anthropic(server.url).complete(REQUEST)
 
@@ -122,6 +123,18 @@ def test_claude_command_failures(commands: Path, output: str, exit_code: int, er
     write_command(commands, "claude", output, exit_code=exit_code)
     with pytest.raises(error, match="Not signed in"):
         ClaudeCodeModel("claude-haiku-5-5").complete(REQUEST)
+
+
+def test_rejected_replies_of_the_commands_say_what_they_cost(commands: Path) -> None:
+    usage = {"input_tokens": 9, "cache_read_input_tokens": 20, "output_tokens": 2}
+    write_command(commands, "claude", json.dumps({"result": "I would rather not", "usage": usage}))
+    with pytest.raises(ModelReplyError) as caught:
+        ClaudeCodeModel("claude-haiku-5-5").complete(REQUEST)
+    assert (caught.value.input_tokens, caught.value.output_tokens) == (29, 2)
+    write_command(commands, "codex", json.dumps({"type": "turn.completed", "usage": usage}), reply=" ")
+    with pytest.raises(ModelReplyError) as caught:
+        CodexModel("gpt-6-sol").complete(REQUEST)
+    assert (caught.value.input_tokens, caught.value.output_tokens) == (9, 2)
 
 
 def test_codex_command_only_answers(commands: Path) -> None:

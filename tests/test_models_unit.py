@@ -78,6 +78,14 @@ def test_no_usable_reply_is_an_error(answer: dict[str, Any], make_model: Any) ->
     assert len(server.bodies) == 1
 
 
+@pytest.mark.parametrize("make_model", [make_openai, make_litellm])
+@pytest.mark.parametrize("answer", [make_completion(None), make_completion("{", "length")], ids=["missing", "cut off"])
+def test_a_rejected_reply_says_what_it_cost(answer: dict[str, Any], make_model: Any) -> None:
+    with run_chat_server((200, answer)) as server, pytest.raises(ModelReplyError) as caught:
+        make_model(server.url).complete(REQUEST)
+    assert (caught.value.input_tokens, caught.value.output_tokens) == (11, 5)
+
+
 def test_declined_or_missing_choice_is_an_error() -> None:
     for answer in (make_completion(None, refusal="cannot help"), {**make_completion("x"), "choices": []}):
         with run_chat_server((200, answer)) as server, pytest.raises(ModelReplyError):

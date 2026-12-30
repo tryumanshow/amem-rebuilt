@@ -65,8 +65,10 @@ class AnthropicModel:
         except Exception as error:
             raise ModelCallError(f"{self._model_name} could not be called: {error}") from error
         text = "".join(block.text for block in message.content if block.type == "text")
-        if message.stop_reason != "end_turn" or not text.strip():
-            raise ModelReplyError(f"{self._model_name} gave no complete reply: {message.stop_reason}")
         usage = message.usage
         cached_tokens = (usage.cache_creation_input_tokens or 0) + (usage.cache_read_input_tokens or 0)
-        return ModelReply(text, message.model, usage.input_tokens + cached_tokens, usage.output_tokens)
+        input_tokens = usage.input_tokens + cached_tokens
+        if message.stop_reason != "end_turn" or not text.strip():
+            problem = f"{self._model_name} gave no complete reply: {message.stop_reason}"
+            raise ModelReplyError(problem, input_tokens, usage.output_tokens)
+        return ModelReply(text, message.model, input_tokens, usage.output_tokens)
