@@ -12,27 +12,32 @@ amem is a memory for language model agents. It writes a note for every interacti
 
 **The paper's main claim, that the memory gives accurate answers while reading little, did not show in our measurement.** By default, this code is about as accurate as the paper reports, but it reads 11 times as many tokens. When limited to about the paper's token count, it scores 31.0, against 39.1 in the paper.
 
-|  | Measured | F1, 389 questions with an answer | F1, 111 questions without one | Input tokens per question |
-|---|---|---|---|---|
-| Paper: its memory |  | 39.1 | 50.0 | 2,520 |
-| Paper: no memory, whole conversation in the prompt |  | 29.9 | 69.2 | 16,910 |
-| **This memory, default** | 2026-12-28 | 40.3 | 35.2 | 28,181 |
-| Our run: no memory, whole conversation in the prompt | 2026-12-28 | 32.9 | 28.0 | 16,145 |
-| The authors' code | 2026-12-28 | 35.5 | 45.9 | 11,582 |
-| **This memory, default, queried again** | 2026-12-30 | 42.6 | 35.2 | 28,181 |
-| With the authors' limit on linked notes ([how](USING.md#authors-code)) | 2026-12-30 | 38.4 | 41.4 | 14,896 |
-| With that limit and 10 retrieved notes | 2026-12-30 | 31.0 | 57.6 | 3,476 |
+| Compared with other methods | F1, 389 questions with an answer | F1, 111 questions without one | Input tokens per question |
+|---|---|---|---|
+| Paper: its memory | 39.1 | 50.0 | 2,520 |
+| Paper: no memory, whole conversation in the prompt | 29.9 | 69.2 | 16,910 |
+| **This memory, default** | 40.3 | 35.2 | 28,181 |
+| Our run: no memory, whole conversation in the prompt | 32.9 | 28.0 | 16,145 |
+| The authors' code | 35.5 | 45.9 | 11,582 |
 
-- **Models:** we used `gpt-4o-mini`. The paper uses GPT-4o-mini, GPT-4o, Qwen2.5, Llama 3.2. The paper's rows are for GPT-4o-mini, so a different model hardly explains the gap to the paper. However, the paper does not give the version. We did not measure its other models. No model grades the answers. How capable the model is can affect the results.
-- **Setup:** 3 conversations from LoCoMo, a benchmark of questions about long conversations. The paper does not print its answering prompt, so we used the prompt from the authors' code. We do not know what causes the gap to the paper. The memory was built once and queried on two days.
-- **In the paper:** GPT-4o-mini on all of LoCoMo.
-- **Score:** F1 from 0 to 100. It measures how closely the words of the answer match the expected ones. The paper reports one F1 per question type. The table shows their average, weighted by how many questions of each type we asked.
+- **On questions with an answer, the default scored highest of the three setups that we ran for this table.** It scored 7.3 points above the whole conversation (95% interval +4.6 to +10.0) and 4.8 above the authors' code (+1.8 to +7.7). It also read the most. On questions without an answer, it scored lower than the authors' code: 35.2 against 45.9.
 
-- **On questions with an answer, the default scored highest of the three setups run on 2026-12-28.** It scored 7.3 points above the whole conversation (95% interval +4.6 to +10.0) and 4.8 above the authors' code (+1.8 to +7.7). It also read the most. On questions without an answer, it scored lower than the authors' code: 35.2 against 45.9.
+| When it reads less | F1, 389 questions with an answer | F1, 111 questions without one | Input tokens per question |
+|---|---|---|---|
+| **This memory, default** | 42.6 | 35.2 | 28,181 |
+| With the authors' limit on linked notes ([how](USING.md#authors-code)) | 38.4 | 41.4 | 14,896 |
+| With that limit and 10 retrieved notes | 31.0 | 57.6 | 3,476 |
+
+This table is from a different day than the first one. We asked the same memory the same questions again, and the default scored 2.4 points higher than in the first table.
 - **The default reads so much because it adds every linked note.** That is about 204 notes, on top of the 40 to 50 that match the question. The paper names no limit on linked notes. The authors' code has one, which leaves about 85.
 - **With that limit, the score drops by 4.2 points** (-6.6 to -1.9). With the limit and only 10 matching notes, it drops by 11.6 (-14.6 to -8.6). Part of the high score therefore comes from reading more.
-- With the limit, the memory reads 8% less than the whole conversation on average and scores 5.5 points higher (+2.9 to +8.1). It scores 2.9 above the authors' code, but that interval includes 0 (-0.1 to +5.9). These rows come from different days, and the default alone moved by 2.4 points between them.
 - **Reading more makes the memory worse at saying that there is no answer.** It scores 35.2 by default and 57.6 with 10 notes.
+- Against the first table, which is from a different day: with the limit, the memory reads 8% less than the whole conversation on average and scores 5.5 points higher (+2.9 to +8.1). It scores 2.9 above the authors' code, but that interval includes 0 (-0.1 to +5.9). The default alone moved by 2.4 points between the two days.
+
+- **Models:** we used `gpt-4o-mini`. The paper uses GPT-4o-mini, GPT-4o, Qwen2.5, Llama 3.2. The paper's rows are for GPT-4o-mini, so a different model hardly explains the gap to the paper. However, the paper does not give the version. We did not measure its other models. No model grades the answers. How capable the model is can affect the results.
+- **Setup:** 3 conversations from LoCoMo, a benchmark of questions about long conversations. The paper does not print its answering prompt, so we used the prompt from the authors' code. We do not know what causes the gap to the paper. The memory was built once and queried on two days, one for each table.
+- **In the paper:** GPT-4o-mini on all of LoCoMo.
+- **Score:** F1 from 0 to 100. It measures how closely the words of the answer match the expected ones. The paper reports one F1 per question type. The first table shows their average, weighted by how many questions of each type we asked. Score differences are computed before rounding, so they can differ by 0.1 from what you get by subtracting the numbers in the tables.
 
 [MEASUREMENTS.md](MEASUREMENTS.md) has all conditions and the detailed results.
 
@@ -92,9 +97,7 @@ photography
 
 ### With a real model
 
-You need `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY` for Claude. The first run downloads a small local model.
-
-This example also needs:
+You need `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY` for Claude. The first run downloads a small local model. This example also needs:
 
 ```bash
 uv sync --extra encoder --extra openai --extra anthropic
@@ -127,9 +130,7 @@ It prints:
 I have started taking photos.
 ```
 
-We ran this once with the real model from a fresh clone (`gpt-4o-mini` through the OpenAI API, 2026-12-30). Model output can differ from run to run.
-
-It also ran once with `claude-haiku-5-5` through the Claude API, with these lines instead: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())`
+We ran this once with the real model from a fresh clone (`gpt-4o-mini` through the OpenAI API, 2026-12-30). Model output can differ from run to run. It also ran once with `claude-haiku-5-5` through the Claude API, with these lines instead: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())`
 
 Not tested:
 
@@ -198,8 +199,7 @@ Notes:
 - **Keep it after a restart:** `SqliteNoteStore` writes every note to the file immediately. When you open the same file again, the notes are still there. Several processes can use one file.
 - **Your own model:** pass another class from the [table of models](USING.md#models), or your own object with a `complete(request)` method.
 - **[`examples/agent_memory.py`](examples/agent_memory.py):** two functions for any agent: call `recall` before the answer and `store` after it. `store` calls the model up to 3 times and took 2 to 6 seconds with `gpt-4o-mini`, so run it where nobody has to wait for it.
-- **[`examples/claude_code_hook.py`](examples/claude_code_hook.py):** calls these two functions from Claude Code hooks. The lookup adds 5 to 6 seconds to every prompt, because each hook starts a new process and loads the local model. [Setting it up](USING.md#agent).
-- There is no MCP server.
+- **[`examples/claude_code_hook.py`](examples/claude_code_hook.py):** calls these two functions from Claude Code hooks. The lookup adds 5 to 6 seconds to every prompt, because each hook starts a new process and loads the local model. [Setting it up](USING.md#agent). There is no MCP server.
 
 [USING.md](USING.md) has the details.
 
