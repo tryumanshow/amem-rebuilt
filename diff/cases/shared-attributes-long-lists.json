@@ -1,0 +1,92 @@
+{
+ "case": "shared-attributes-long-lists",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Mirela says: I rebuilt the greenhouse with recycled windows, a rain barrel and a small solar pump",
+     "time": "6:15 pm on 9 April, 2024",
+     "analysis": {
+      "keywords": [
+       "greenhouse",
+       "recycled windows",
+       "rain barrel",
+       "solar pump",
+       "Mirela",
+       "rebuild",
+       "glass",
+       "water",
+       "energy",
+       "garden",
+       "spring",
+       "timber",
+       "seedlings",
+       "irrigation"
+      ],
+      "context": "Mirela describes a long building project in the garden. The aim is to reuse old material. Water and power come from the site itself, so that the plants survive a dry summer.",
+      "tags": [
+       "gardening",
+       "diy",
+       "recycling",
+       "water",
+       "solar energy",
+       "sustainability",
+       "home",
+       "projects",
+       "seasonal",
+       "construction"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Tobias says: ok",
+     "time": "6:16 pm on 9 April, 2024",
+     "analysis": {
+      "keywords": [
+       "ok"
+      ],
+      "context": "Tobias agrees",
+      "tags": [
+       "reply"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Mirela says: tomatoes, basil, chillies and two lemon trees move in on Saturday",
+     "time": "6:18 pm on 9 April, 2024",
+     "analysis": {
+      "keywords": [
+       "tomatoes",
+       "basil",
+       "chillies",
+       "lemon trees",
+       "Saturday",
+       "Mirela",
+       "moving plants",
+       "Greenhouse",
+       "greenhouse"
+      ],
+      "context": "Mirela lists the plants that move in",
+      "tags": [
+       "plants",
+       "Plants",
+       "gardening",
+       "plan for the weekend"
+      ]
+     }
+    }
+   ],
+   "show": [
+    "notes"
+   ],
+   "note_fields": [
+    "content",
+    "time",
+    "keywords",
+    "context",
+    "tags"
+   ]
+  }
+ }
+}

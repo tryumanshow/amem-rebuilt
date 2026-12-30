@@ -1,0 +1,73 @@
+{
+ "case": "memory-unknown-neighbour-id",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Ana adopted a grey cat from the shelter",
+     "time": "9:00 am on 1 May, 2023",
+     "analysis": {
+      "keywords": [
+       "cat",
+       "shelter"
+      ],
+      "context": "Ana got a pet",
+      "tags": [
+       "pets"
+      ]
+     }
+    },
+    {
+     "content": "The grey cat of Ana broke a vase",
+     "time": "9:10 am on 3 May, 2023",
+     "analysis": {
+      "keywords": [
+       "cat",
+       "vase"
+      ],
+      "context": "An accident",
+      "tags": [
+       "pets",
+       "home"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "strengthen",
+       "update_neighbor"
+      ],
+      "connect": [
+       0,
+       42
+      ],
+      "tags": [
+       "pets"
+      ],
+      "contexts": [
+       "changed"
+      ],
+      "neighbour_tags": [
+       [
+        "changed"
+       ]
+      ]
+     }
+    }
+   ],
+   "show": [
+    "calls",
+    "neighbours",
+    "notes"
+   ],
+   "note_fields": [
+    "content",
+    "time",
+    "keywords",
+    "context",
+    "tags"
+   ]
+  }
+ }
+}

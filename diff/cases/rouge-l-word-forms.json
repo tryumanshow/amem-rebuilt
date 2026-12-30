@@ -1,0 +1,25 @@
+{
+ "case": "rouge-l-word-forms",
+ "input": {
+  "call": "rouge_l",
+  "args": {
+   "pairs": [
+    [
+     "running dogs",
+     "run dog"
+    ],
+    [
+     "He painted mountains",
+     "painting a mountain"
+    ],
+    [
+     "generously",
+     "generous"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

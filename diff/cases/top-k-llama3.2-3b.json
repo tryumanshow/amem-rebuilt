@@ -1,0 +1,15 @@
+{
+ "case": "top-k-llama3.2-3b",
+ "input": {
+  "call": "table_top_k",
+  "args": {
+   "model": "Llama3.2-3b",
+   "categories": [
+    "multi_hop",
+    "open_domain",
+    "single_hop",
+    "adversarial"
+   ]
+  }
+ }
+}

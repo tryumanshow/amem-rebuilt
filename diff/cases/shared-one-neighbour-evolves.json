@@ -1,0 +1,70 @@
+{
+ "case": "shared-one-neighbour-evolves",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Priya says: I started to learn the cello last week",
+     "time": "5:00 pm on 2 June, 2024",
+     "analysis": {
+      "keywords": [
+       "cello",
+       "learning"
+      ],
+      "context": "Priya begins a new instrument",
+      "tags": [
+       "music",
+       "hobby"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Priya says: my cello teacher wants me to play at the summer concert",
+     "time": "5:30 pm on 20 June, 2024",
+     "analysis": {
+      "keywords": [
+       "cello",
+       "teacher",
+       "concert"
+      ],
+      "context": "Priya is invited to perform",
+      "tags": [
+       "music",
+       "event"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "update_neighbor"
+      ],
+      "connect": [
+       0
+      ],
+      "contexts": [
+       "Priya began the cello in June and will soon perform in public"
+      ],
+      "neighbour_tags": [
+       [
+        "music",
+        "progress",
+        "performance"
+       ]
+      ]
+     }
+    }
+   ],
+   "show": [
+    "neighbours",
+    "notes"
+   ],
+   "note_fields": [
+    "content",
+    "time",
+    "context",
+    "tags"
+   ]
+  }
+ }
+}

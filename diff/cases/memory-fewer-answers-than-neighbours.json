@@ -1,0 +1,90 @@
+{
+ "case": "memory-fewer-answers-than-neighbours",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Ana adopted a grey cat from the shelter",
+     "time": "9:00 am on 1 May, 2023",
+     "analysis": {
+      "keywords": [
+       "cat",
+       "shelter"
+      ],
+      "context": "Ana got a pet",
+      "tags": [
+       "pets"
+      ]
+     }
+    },
+    {
+     "content": "Ben repaired his old bicycle",
+     "time": "9:05 am on 2 May, 2023",
+     "analysis": {
+      "keywords": [
+       "bicycle",
+       "repair"
+      ],
+      "context": "Ben fixes things",
+      "tags": [
+       "hobby"
+      ]
+     }
+    },
+    {
+     "content": "The grey cat of Ana broke a vase",
+     "time": "9:10 am on 3 May, 2023",
+     "analysis": {
+      "keywords": [
+       "cat",
+       "vase"
+      ],
+      "context": "An accident",
+      "tags": [
+       "pets",
+       "home"
+      ]
+     }
+    },
+    {
+     "content": "Ana took the cat to a vet",
+     "time": "9:25 am on 6 May, 2023",
+     "analysis": {
+      "keywords": [
+       "vet",
+       "cat"
+      ],
+      "context": "A check of the pet",
+      "tags": [
+       "pets",
+       "health"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "update_neighbor"
+      ],
+      "contexts": [
+       "only one new context"
+      ],
+      "neighbour_tags": [
+       [
+        "first"
+       ],
+       [
+        "second"
+       ]
+      ]
+     }
+    }
+   ],
+   "show": [
+    "calls",
+    "neighbours",
+    "notes"
+   ]
+  }
+ }
+}

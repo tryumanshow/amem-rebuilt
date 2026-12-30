@@ -1,0 +1,25 @@
+{
+ "case": "bleu-1-word-forms",
+ "input": {
+  "call": "bleu_1",
+  "args": {
+   "pairs": [
+    [
+     "running dogs",
+     "run dog"
+    ],
+    [
+     "He painted mountains",
+     "painting a mountain"
+    ],
+    [
+     "generously",
+     "generous"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

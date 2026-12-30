@@ -1,0 +1,124 @@
+# Measurements
+
+What was measured with a real model, and under which conditions. The page for a first look is [README.md](README.md).
+
+The questions come from three conversations of [LoCoMo](https://github.com/snap-research/locomo) (CC BY-NC 4.0): conv-26, conv-30 and
+conv-49. The data is not part of this repository. The model is `gpt-4o-mini-2024-07-18` everywhere. It wrote the notes and answered.
+
+F1 is the paper's: how far the words of the answer match the words of the expected answer, from 0 to 100. 389 of the 500 questions
+have an answer in the conversation. For the other 111 the right reply is that there is none, so the main numbers leave them out.
+Intervals are 95%, paired by question. They cover only the variation between questions, not that from building the memory again or
+from asking on another day.
+
+## Against the whole conversation and the authors' code
+
+One run on 2026-12-28, with k from Table 8 of the paper. The rules were written before the first call of this comparison. For conv-30,
+the answers of the whole conversation and of the authors' code came from a smaller run a few hours earlier.
+
+| | F1, 389 questions | Input tokens per question, mean of 500 | conv-26 | conv-30 | conv-49 |
+|---|---|---|---|---|---|
+| Whole conversation in the prompt | 32.9 | 16,145 | 16,332 | 12,445 | 17,938 |
+| This memory | 40.3 | 28,181 | 29,208 | 25,482 | 28,584 |
+| The authors' code | 35.5 | 11,582 | 11,925 | 11,899 | 11,064 |
+
+The tokens are those of the call that answers. The authors' code makes one more call, of about 114 tokens, to get search words.
+
+| Difference | F1 (95% interval) |
+|---|---|
+| This memory less the whole conversation | +7.3 (+4.6 to +10.0) |
+| This memory less the authors' code | +4.8 (+1.8 to +7.7) |
+
+- On all 500 questions this memory scores 39.1.
+- All rows use the answering prompt from the authors' code. `answer` uses our own prompt, and we did not measure its accuracy.
+- The input is large because every note linked to a retrieved note is included. That adds about 204 linked notes per question to the
+  40 to 50 most similar ones.
+
+## Beside the paper's numbers
+
+The paper's Table 1 has the same model, GPT-4o-mini. We did not measure its other models: GPT-4o, Qwen2.5 (1.5B and 3B), Llama 3.2
+(1B and 3B), and in its appendix DeepSeek-R1-32B, Claude 3.0 Haiku and Claude 3.5 Haiku. A more or less capable model may give other
+results.
+
+| F1 | Single hop (187) | Multi hop (80) | Temporal (96) | Open domain (26) | No answer (111) | Tokens per question |
+|---|---|---|---|---|---|---|
+| Memory, in the paper | 44.65 | 27.02 | 45.85 | 12.14 | 50.03 | 2,520 |
+| This memory, 2026-12-28 | 44.7 | 26.6 | 47.9 | 21.9 | 35.2 | 28,181 |
+| The authors' code, 2026-12-28 | 36.1 | 26.6 | 45.8 | 19.8 | 45.9 | 11,582 |
+| Whole conversation, in the paper | 40.36 | 25.02 | 18.41 | 12.04 | 69.23 | 16,910 |
+| Whole conversation, 2026-12-28 | 38.1 | 22.4 | 35.3 | 19.1 | 28.0 | 16,145 |
+
+The numbers in brackets are our questions. Weighted by the first four, the paper's memory scores 39.1 and its whole conversation 29.9.
+
+**The paper's main claim did not show here.** The default reads 11.2 times the paper's tokens for a similar F1. With `official_links` and
+k = 10 it reads 3,476 tokens, 1.4 times the paper's, and scores 31.0. On the questions without an answer the default is 15 points lower
+than the paper.
+
+The model has the same name, so a difference between models hardly explains the gap. We do not know what does. These conditions differ or are
+not known:
+
+- We used 3 conversations. The paper reports one average for the dataset.
+- We asked for `gpt-4o-mini-2024-07-18`. The paper names GPT-4o-mini without a version.
+- We include every linked note. The paper does not say how many it includes, or how it counts the tokens.
+- The answering prompt comes from the authors' code, because the paper prints none.
+
+## With a limit on linked notes
+
+The same questions, asked on 2026-12-30 from the notes stored for the run above. The plan was fixed before the first call: two
+comparisons with the default, F1 on the 389 questions, and the input tokens that the API counts. For each question the three ways
+were asked one after the other, in a random order. All 1,500 requests were answered.
+
+| | F1, 389 questions | Less the default | F1, all 500 | Less the default | Notes per question | Input tokens per question |
+|---|---|---|---|---|---|---|
+| No limit (default) | 42.6 | | 41.0 | | 248 | 28,181 |
+| `fidelity="official_links"` | 38.4 | -4.2 (-6.6 to -1.9) | 39.1 | -1.9 (-4.5 to +0.6) | 130 | 14,896 |
+| `fidelity="official_links"`, k = 10 | 31.0 | -11.6 (-14.6 to -8.6) | 37.0 | -4.0 (-7.4 to -0.7) | 30 | 3,476 |
+
+- **Both limits lower the score, so the default has none.** Two comparisons were made and the intervals were not widened for that.
+- Fewer notes help on the 111 questions without an answer: 35.2 without a limit, 41.4 with it (+6.2, -1.7 to +14.1) and 57.6 with
+  k = 10 (+22.4, +12.8 to +32.0).
+- **The default scored 2.4 points higher than on the first day** (+0.5 to +4.3), from the same notes in the same order. The first
+  numbers stay in the table above, because the whole conversation and the authors' code were measured then.
+
+Against the rows of the first day. The days differ, so read these as less exact:
+
+| Less, on the 389 questions | Whole conversation | The authors' code |
+|---|---|---|
+| No limit (default) | +9.7 (+6.8 to +12.6) | +7.2 (+4.2 to +10.2) |
+| `official_links` | +5.5 (+2.9 to +8.1) | +2.9 (-0.1 to +5.9) |
+| `official_links`, k = 10 | -1.9 (-5.2 to +1.4) | -4.4 (-7.7 to -1.2) |
+
+Input tokens per question with `official_links`: 15,136 in conv-26, 14,952 in conv-30 and 14,623 in conv-49. That is less than the
+whole conversation in conv-26 and conv-49, and more in conv-30.
+
+By conversation, the difference to the default:
+
+| | conv-26 (152) | conv-30 (81) | conv-49 (156) |
+|---|---|---|---|
+| `official_links` | -5.1 (-8.7 to -1.4) | -3.4 (-7.0 to +0.3) | -3.8 (-8.2 to +0.5) |
+| `official_links`, k = 10 | -13.5 (-18.3 to -8.8) | -6.6 (-12.1 to -1.2) | -12.3 (-17.4 to -7.1) |
+
+By type of question, the difference to the default:
+
+| | Single hop (187) | Multi hop (80) | Temporal (96) | Open domain (26) |
+|---|---|---|---|---|
+| `official_links` | -7.5 (-11.1 to -3.8) | -3.7 (-8.9 to +1.5) | -0.4 (-5.1 to +4.2) | +3.4 (-0.8 to +7.6) |
+| `official_links`, k = 10 | -15.8 (-20.5 to -11.1) | -10.5 (-16.2 to -4.8) | -7.0 (-13.1 to -0.9) | -1.6 (-7.1 to +4.0) |
+
+## What is not known
+
+- What the rest of the lead comes from. Reading more linked notes explains part of it: with the limit, the lead over the authors' code
+  is no longer certain. We did not separate the effect of the notes themselves.
+- Whether the results hold for other conversations or models. Three conversations and one model were used, and the memory was built once.
+
+## Compared with the authors' code on small inputs
+
+We implemented the method from the paper before reading the authors' code. On the first comparison, 41 of 97 small inputs gave the same
+output in both. A model of another family classified the other 56. In 47 the paper leaves the behavior open, in 8 the authors' code
+differs from the paper, and 1 was counted against this code. We dispute that one, because the comparison script had miscounted.
+[REPLICATION.md](REPLICATION.md#compared-with-the-authors-code) has the table.
+
+## A check that the calls work
+
+On 2026-12-30, after the last change of the code, we wrote five short turns and asked five easy questions about them, once with
+`gpt-4o-mini` through the OpenAI API and once with `claude-haiku-5-5` through the Claude API. The memory led to the right answer all
+ten times. This shows that the calls work, not how well the memory scores.

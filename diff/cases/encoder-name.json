@@ -1,0 +1,7 @@
+{
+ "case": "encoder-name",
+ "input": {
+  "call": "encoder_name",
+  "args": {}
+ }
+}

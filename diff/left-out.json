@@ -1,0 +1,27 @@
+{
+ "embedded-text-of-the-paper.json": {
+  "data": "LoCoMo",
+  "license": "CC BY-NC 4.0",
+  "why": "It contains a sentence of a conversation in LoCoMo, word for word."
+ },
+ "embedded-text.json": {
+  "data": "LoCoMo",
+  "license": "CC BY-NC 4.0",
+  "why": "It contains a sentence of a conversation in LoCoMo, word for word."
+ },
+ "note-analysis-odd-characters.json": {
+  "data": "LoCoMo",
+  "license": "CC BY-NC 4.0",
+  "why": "It contains the date and time of a conversation in LoCoMo, word for word."
+ },
+ "note-analysis-time-in-prompt.json": {
+  "data": "LoCoMo",
+  "license": "CC BY-NC 4.0",
+  "why": "It contains a sentence of a conversation in LoCoMo, word for word."
+ },
+ "note-analysis.json": {
+  "data": "LoCoMo",
+  "license": "CC BY-NC 4.0",
+  "why": "It contains a sentence of a conversation in LoCoMo, word for word."
+ }
+}

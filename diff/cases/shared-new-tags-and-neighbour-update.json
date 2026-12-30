@@ -1,0 +1,94 @@
+{
+ "case": "shared-new-tags-and-neighbour-update",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Greta says: our dog Pixel is afraid of thunder",
+     "time": "9:00 pm on 1 August, 2024",
+     "analysis": {
+      "keywords": [
+       "dog",
+       "thunder"
+      ],
+      "context": "Greta worries about Pixel",
+      "tags": [
+       "pets",
+       "fear"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Hugo says: a thunder shirt helped our dog a lot",
+     "time": "9:05 pm on 1 August, 2024",
+     "analysis": {
+      "keywords": [
+       "thunder shirt",
+       "dog"
+      ],
+      "context": "Hugo gives advice",
+      "tags": [
+       "pets",
+       "advice"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Greta says: Pixel slept through the thunder in the new shirt",
+     "time": "8:00 am on 9 August, 2024",
+     "analysis": {
+      "keywords": [
+       "Pixel",
+       "shirt",
+       "thunder"
+      ],
+      "context": "Greta reports success",
+      "tags": [
+       "pets"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "strengthen",
+       "update_neighbor"
+      ],
+      "connect": [
+       0,
+       1
+      ],
+      "tags": [
+       "pets",
+       "follow-up",
+       "good news"
+      ],
+      "contexts": [
+       "Belongs to the story of how Pixel lost the fear of thunder",
+       "Belongs to the story of how Pixel lost the fear of thunder"
+      ],
+      "neighbour_tags": [
+       [
+        "pets",
+        "solved"
+       ],
+       [
+        "pets",
+        "solved"
+       ]
+      ]
+     }
+    }
+   ],
+   "show": [
+    "notes"
+   ],
+   "note_fields": [
+    "content",
+    "time",
+    "context",
+    "tags"
+   ]
+  }
+ }
+}

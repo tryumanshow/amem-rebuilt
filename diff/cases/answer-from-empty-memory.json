@@ -1,0 +1,21 @@
+{
+ "case": "answer-from-empty-memory",
+ "input": {
+  "call": "answer",
+  "args": {
+   "turns": [],
+   "question": {
+    "text": "What did Carla paint?",
+    "category": "single_hop",
+    "answer": "mountains"
+   },
+   "keywords": "Carla",
+   "answer": "unknown",
+   "top_k": 10,
+   "show": [
+    "answer",
+    "found"
+   ]
+  }
+ }
+}

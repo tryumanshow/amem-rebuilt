@@ -1,0 +1,25 @@
+{
+ "case": "f1-word-forms",
+ "input": {
+  "call": "f1",
+  "args": {
+   "pairs": [
+    [
+     "running dogs",
+     "run dog"
+    ],
+    [
+     "He painted mountains",
+     "painting a mountain"
+    ],
+    [
+     "generously",
+     "generous"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "case": "shared-declined-evolution",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Sana says: the library closes at six on Mondays",
+     "time": "3:00 pm on 7 November, 2024",
+     "analysis": {
+      "keywords": [
+       "library",
+       "Mondays"
+      ],
+      "context": "Sana shares opening hours",
+      "tags": [
+       "information"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Sana says: I returned the atlas to the library",
+     "time": "5:40 pm on 11 November, 2024",
+     "analysis": {
+      "keywords": [
+       "atlas",
+       "library"
+      ],
+      "context": "Sana brings back a book",
+      "tags": [
+       "books",
+       "errand"
+      ]
+     },
+     "update": {
+      "should_evolve": false,
+      "actions": [
+       "strengthen",
+       "update_neighbor"
+      ],
+      "tags": [
+       "must not appear"
+      ],
+      "contexts": [
+       "must not appear"
+      ],
+      "neighbour_tags": [
+       [
+        "must not appear"
+       ]
+      ]
+     }
+    }
+   ],
+   "show": [
+    "neighbours",
+    "notes"
+   ]
+  }
+ }
+}

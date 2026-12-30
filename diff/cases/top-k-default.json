@@ -1,0 +1,15 @@
+{
+ "case": "top-k-default",
+ "input": {
+  "call": "table_top_k",
+  "args": {
+   "categories": [
+    "multi_hop",
+    "temporal",
+    "open_domain",
+    "single_hop",
+    "adversarial"
+   ]
+  }
+ }
+}

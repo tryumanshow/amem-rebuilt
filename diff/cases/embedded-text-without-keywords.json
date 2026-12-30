@@ -1,0 +1,14 @@
+{
+ "case": "embedded-text-without-keywords",
+ "input": {
+  "call": "embedded_text",
+  "args": {
+   "content": "Hello there!",
+   "attributes": {
+    "keywords": [],
+    "context": "Small talk.",
+    "tags": []
+   }
+  }
+ }
+}

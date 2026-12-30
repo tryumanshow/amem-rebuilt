@@ -1,0 +1,37 @@
+{
+ "case": "f1-empty",
+ "input": {
+  "call": "f1",
+  "args": {
+   "pairs": [
+    [
+     "",
+     "photography"
+    ],
+    [
+     "photography",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "   ",
+     "photography"
+    ],
+    [
+     "?!",
+     "photography"
+    ],
+    [
+     "...",
+     "..."
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

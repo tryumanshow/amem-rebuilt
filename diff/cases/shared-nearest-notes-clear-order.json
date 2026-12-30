@@ -1,0 +1,55 @@
+{
+ "case": "shared-nearest-notes-clear-order",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Purple submarines explore frozen lakes",
+     "time": "1:00 pm on 2 July, 2024",
+     "analysis": {
+      "keywords": [
+       "submarines",
+       "lakes"
+      ],
+      "context": "Exploring frozen lakes by submarines",
+      "tags": [
+       "submarines"
+      ]
+     }
+    },
+    {
+     "content": "Grandma knits woollen scarves beside candles",
+     "time": "2:00 pm on 3 July, 2024",
+     "analysis": {
+      "keywords": [
+       "scarves",
+       "candles"
+      ],
+      "context": "Grandma knits woollen scarves",
+      "tags": [
+       "scarves"
+      ]
+     }
+    },
+    {
+     "content": "Woollen scarves warm divers; purple submarines explore frozen lakes",
+     "time": "4:00 pm on 5 July, 2024",
+     "analysis": {
+      "keywords": [
+       "submarines",
+       "lakes"
+      ],
+      "context": "Exploring frozen lakes by submarines",
+      "tags": [
+       "submarines"
+      ]
+     }
+    }
+   ],
+   "show": [
+    "neighbours"
+   ]
+  }
+ }
+}

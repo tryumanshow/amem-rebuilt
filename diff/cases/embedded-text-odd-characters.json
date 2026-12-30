@@ -1,0 +1,19 @@
+{
+ "case": "embedded-text-odd-characters",
+ "input": {
+  "call": "embedded_text",
+  "args": {
+   "content": "He said: \"don't {worry}\" — 100% sure?\nSecond line, naïve café.",
+   "attributes": {
+    "keywords": [
+     "worry"
+    ],
+    "context": "Reassurance, with \"quotes\".",
+    "tags": [
+     "feelings",
+     "talk"
+    ]
+   }
+  }
+ }
+}

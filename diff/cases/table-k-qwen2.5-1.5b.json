@@ -1,0 +1,16 @@
+{
+ "case": "table-k-qwen2.5-1.5b",
+ "input": {
+  "call": "table_top_k",
+  "args": {
+   "model": "Qwen2.5-1.5b",
+   "categories": [
+    "multi_hop",
+    "temporal",
+    "open_domain",
+    "single_hop",
+    "adversarial"
+   ]
+  }
+ }
+}

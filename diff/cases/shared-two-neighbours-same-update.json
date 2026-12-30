@@ -1,0 +1,89 @@
+{
+ "case": "shared-two-neighbours-same-update",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Otto says: the ferry to the island was cancelled by the storm",
+     "time": "8:10 am on 4 October, 2024",
+     "analysis": {
+      "keywords": [
+       "ferry",
+       "storm"
+      ],
+      "context": "Otto is stuck at the harbour",
+      "tags": [
+       "travel",
+       "weather"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Lena says: I booked two rooms on the island for Friday",
+     "time": "8:20 am on 4 October, 2024",
+     "analysis": {
+      "keywords": [
+       "rooms",
+       "island"
+      ],
+      "context": "Lena arranges a stay",
+      "tags": [
+       "travel",
+       "booking"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Otto says: the island trip is off, we will go in November",
+     "time": "9:00 am on 5 October, 2024",
+     "analysis": {
+      "keywords": [
+       "island",
+       "trip",
+       "November"
+      ],
+      "context": "Otto postpones the trip",
+      "tags": [
+       "travel",
+       "plans"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "update_neighbor"
+      ],
+      "connect": [
+       0,
+       1
+      ],
+      "contexts": [
+       "Part of the island trip that was postponed to November",
+       "Part of the island trip that was postponed to November"
+      ],
+      "neighbour_tags": [
+       [
+        "travel",
+        "postponed"
+       ],
+       [
+        "travel",
+        "postponed"
+       ]
+      ]
+     }
+    }
+   ],
+   "show": [
+    "notes"
+   ],
+   "note_fields": [
+    "content",
+    "time",
+    "context",
+    "tags"
+   ]
+  }
+ }
+}

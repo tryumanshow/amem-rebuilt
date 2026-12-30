@@ -1,0 +1,25 @@
+{
+ "case": "rouge-l-disjoint",
+ "input": {
+  "call": "rouge_l",
+  "args": {
+   "pairs": [
+    [
+     "blue sky",
+     "green grass"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "one two three four five",
+     "six"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

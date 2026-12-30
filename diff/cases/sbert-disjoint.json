@@ -1,0 +1,25 @@
+{
+ "case": "sbert-disjoint",
+ "input": {
+  "call": "sbert",
+  "args": {
+   "pairs": [
+    [
+     "blue sky",
+     "green grass"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "one two three four five",
+     "six"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "architecture": {
+  "exceptions": [],
+  "limits": {
+   "function_lines": 80,
+   "module_lines": 500,
+   "modules_per_dir": 12
+  },
+  "packages": [
+   "amem"
+  ],
+  "units": [
+   {
+    "may_use": [],
+    "name": "settings",
+    "path": "amem.settings",
+    "role": "constants of the paper and memory settings, no behaviour",
+    "traits": [
+     "pure"
+    ]
+   },
+   {
+    "may_use": [],
+    "name": "notes",
+    "path": "amem.notes",
+    "role": "the note, the errors and the similarity search, no input or output",
+    "traits": [
+     "pure"
+    ]
+   },
+   {
+    "may_use": [
+     "notes"
+    ],
+    "name": "language",
+    "path": "amem.language",
+    "role": "contracts, prompts and replies of the model steps, no network",
+    "traits": [
+     "pure"
+    ]
+   },
+   {
+    "may_use": [
+     "notes"
+    ],
+    "name": "stores",
+    "path": "amem.stores",
+    "role": "keeps notes in the process or in a file, no method steps",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "settings",
+     "notes",
+     "language"
+    ],
+    "name": "providers",
+    "path": "amem.providers",
+    "role": "adapters to real models, encoders and word lists, no method steps",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "notes",
+     "language"
+    ],
+    "name": "metrics",
+    "path": "amem.metrics",
+    "role": "answer scores of the evaluation, no network",
+    "traits": [
+     "pure"
+    ]
+   },
+   {
+    "may_use": [
+     "settings",
+     "notes",
+     "language",
+     "stores"
+    ],
+    "name": "memory",
+    "path": "amem.memory",
+    "role": "joins the steps of the method into one memory object",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "settings",
+     "notes",
+     "language",
+     "stores",
+     "providers",
+     "metrics",
+     "memory"
+    ],
+    "name": "demo",
+    "path": "amem.demo",
+    "role": "one scripted conversation from input to score, no method steps",
+    "traits": []
+   }
+  ]
+ },
+ "forbidden": [
+  "cohere",
+  "langchain",
+  "litellm",
+  "mistralai",
+  "ollama"
+ ]
+}

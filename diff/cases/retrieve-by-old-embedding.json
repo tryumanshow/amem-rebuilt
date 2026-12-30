@@ -1,0 +1,94 @@
+{
+ "case": "retrieve-by-old-embedding",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Ana adopted a grey cat from the shelter",
+     "time": "9:00 am on 1 May, 2023",
+     "analysis": {
+      "keywords": [
+       "cat",
+       "shelter"
+      ],
+      "context": "Ana got a pet",
+      "tags": [
+       "pets"
+      ]
+     }
+    },
+    {
+     "content": "Ben repaired his old bicycle",
+     "time": "9:05 am on 2 May, 2023",
+     "analysis": {
+      "keywords": [
+       "bicycle",
+       "repair"
+      ],
+      "context": "Ben fixes things",
+      "tags": [
+       "hobby"
+      ]
+     }
+    },
+    {
+     "content": "The grey cat of Ana broke a vase",
+     "time": "9:10 am on 3 May, 2023",
+     "analysis": {
+      "keywords": [
+       "cat",
+       "vase"
+      ],
+      "context": "An accident",
+      "tags": [
+       "pets",
+       "home"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "update_neighbor"
+      ],
+      "contexts": [
+       "volcano volcano",
+       "Ben fixes things"
+      ],
+      "neighbour_tags": [
+       [
+        "volcano"
+       ],
+       [
+        "hobby"
+       ]
+      ]
+     }
+    },
+    {
+     "content": "A volcano erupted near the old museum of the town",
+     "time": "day 9",
+     "analysis": {
+      "keywords": [
+       "museum"
+      ],
+      "context": "Bad news",
+      "tags": [
+       "news"
+      ]
+     }
+    }
+   ],
+   "queries": [
+    {
+     "text": "volcano",
+     "k": 1
+    }
+   ],
+   "show": [
+    "found",
+    "notes"
+   ]
+  }
+ }
+}

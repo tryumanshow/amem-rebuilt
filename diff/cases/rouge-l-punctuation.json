@@ -1,0 +1,49 @@
+{
+ "case": "rouge-l-punctuation",
+ "input": {
+  "call": "rouge_l",
+  "args": {
+   "pairs": [
+    [
+     "Paris.",
+     "paris"
+    ],
+    [
+     "PARIS, France!",
+     "Paris France"
+    ],
+    [
+     "Yes, it is; really?",
+     "yes it is really"
+    ],
+    [
+     "well-known don't",
+     "well known don't"
+    ],
+    [
+     "$5.50 (approx.)",
+     "$5.50 approx"
+    ],
+    [
+     "He left. She stayed.",
+     "He left. She stayed at home."
+    ],
+    [
+     "Dr. Smith's cat",
+     "dr. smith 's cat"
+    ],
+    [
+     "naïve café",
+     "naive cafe"
+    ],
+    [
+     "\"quoted\" words",
+     "quoted words"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

@@ -1,0 +1,8 @@
+# The versions of the authors' requirements.txt; model clients and encoders are replaced in run_official.py.
+FROM python:3.11-slim
+RUN pip install --no-cache-dir numpy==1.24.3 scikit-learn==1.6.1 nltk==3.9.1 rank-bm25==0.2.2 rouge-score==0.1.2 tqdm==4.66.1
+RUN python -m nltk.downloader -d /usr/share/nltk_data punkt_tab
+ENV PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
+COPY diff/ /work/diff/
+COPY official/ /work/official/
+WORKDIR /tmp

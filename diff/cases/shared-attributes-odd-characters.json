@@ -1,0 +1,69 @@
+{
+ "case": "shared-attributes-odd-characters",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Noor says: \"The café on Rue d'Été charges 4,50 € — is that too much?\"",
+     "time": "7:42 am on 3 February, 2024",
+     "analysis": {
+      "keywords": [
+       "café",
+       "4,50 €",
+       "Rue d'Été"
+      ],
+      "context": "Noor asks if a price is \"too much\"; tone: half-joking",
+      "tags": [
+       "food & drink",
+       "prices/€"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Ilse says: run {build} with 100% of the \\cache\\ folder <removed>, then [retry]",
+     "time": "11:59 pm on 29 February, 2024",
+     "analysis": {
+      "keywords": [
+       "{build}",
+       "100%",
+       "\\cache\\"
+      ],
+      "context": "Ilse explains a clean build: {delete} & <retry>",
+      "tags": [
+       "c++",
+       "ci/cd",
+       "how-to"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Jun says: 서울 trip moved to 5 o'clock 🚆; bring the blue suitcase",
+     "time": "12:00 am on 1 March, 2024",
+     "analysis": {
+      "keywords": [
+       "서울",
+       "blue suitcase",
+       "🚆"
+      ],
+      "context": "Jun shares a new time for the Seoul (서울) train",
+      "tags": [
+       "travel",
+       "계획"
+      ]
+     }
+    }
+   ],
+   "show": [
+    "notes"
+   ],
+   "note_fields": [
+    "content",
+    "time",
+    "keywords",
+    "context",
+    "tags"
+   ]
+  }
+ }
+}

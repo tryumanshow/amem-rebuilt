@@ -1,0 +1,173 @@
+{
+ "case": "sbert-random",
+ "input": {
+  "call": "sbert",
+  "args": {
+   "pairs": [
+    [
+     "sat the cat",
+     "fast in"
+    ],
+    [
+     "may cat runs grey vet. slowly dog slowly",
+     "home may may vet. fast vet. home may slowly runs"
+    ],
+    [
+     "on home in in grey dog runs in the",
+     "mat, dog on may home on fast grey house"
+    ],
+    [
+     "mat, dog run on run",
+     "mat,"
+    ],
+    [
+     "dog runs runs in the Grey in Grey",
+     "runs Grey home home on home"
+    ],
+    [
+     "the slowly fast fast mat, run may run runs",
+     "may home mat, runs"
+    ],
+    [
+     "slowly run fast dog mat, in cat sat slowly fast mat,",
+     "sat home"
+    ],
+    [
+     "runs",
+     "Grey fast"
+    ],
+    [
+     "may run may run cat sat in home cat",
+     "vet. mat, the Grey"
+    ],
+    [
+     "Grey cat dog vet. dog in may fast run may sat",
+     "vet. grey dog dog sat the sat slowly the"
+    ],
+    [
+     "run the fast runs grey slowly sat Grey may sat",
+     "cat the"
+    ],
+    [
+     "sat house home",
+     "cat in dog the sat may"
+    ],
+    [
+     "run run grey mat,",
+     "the home runs runs dog in runs"
+    ],
+    [
+     "cat may dog the in slowly may run cat",
+     "run Grey"
+    ],
+    [
+     "slowly on in on sat slowly cat sat sat cat cat",
+     "mat, the runs home slowly grey runs in may cat"
+    ],
+    [
+     "in in cat",
+     "dog on mat, runs on in run"
+    ],
+    [
+     "sat home house",
+     "may cat may mat,"
+    ],
+    [
+     "runs run sat sat may house home cat",
+     "the home the the house run grey vet. may grey mat,"
+    ],
+    [
+     "runs vet. vet. on grey",
+     "house fast Grey run"
+    ],
+    [
+     "slowly dog in cat home",
+     "the runs Grey house sat slowly"
+    ],
+    [
+     "on run cat vet. runs grey",
+     "runs sat"
+    ],
+    [
+     "home sat",
+     "vet. in vet. may in Grey grey the house vet."
+    ],
+    [
+     "grey in Grey vet. runs home sat the the on sat",
+     "may dog mat, dog house runs home mat,"
+    ],
+    [
+     "house run vet. sat slowly the run",
+     "home Grey dog"
+    ],
+    [
+     "in may in home Grey on runs Grey vet. dog dog",
+     "fast run grey dog on mat, mat, fast on"
+    ],
+    [
+     "in home runs runs may home sat vet. grey in house",
+     "run vet. dog may cat sat dog grey mat, home in"
+    ],
+    [
+     "runs cat house vet. Grey",
+     "may vet. vet. vet. runs the grey cat on"
+    ],
+    [
+     "run Grey home on",
+     "grey may home mat, runs runs slowly slowly in in cat"
+    ],
+    [
+     "run the vet. may slowly runs home grey home mat,",
+     "may may house slowly dog house Grey home run the slowly"
+    ],
+    [
+     "in house in slowly sat house cat sat home",
+     "slowly in in sat fast dog the fast mat,"
+    ],
+    [
+     "may runs vet. the sat the",
+     "the Grey runs cat may"
+    ],
+    [
+     "home",
+     "Grey sat in in vet. run"
+    ],
+    [
+     "home house home the sat vet.",
+     "mat, runs the vet."
+    ],
+    [
+     "may dog cat in sat the fast on Grey",
+     "may mat, cat on home runs on sat"
+    ],
+    [
+     "slowly may",
+     "cat in the may Grey house home mat,"
+    ],
+    [
+     "slowly",
+     "cat may house slowly home mat, grey cat may on"
+    ],
+    [
+     "run runs Grey vet. mat, mat, fast grey Grey",
+     "in"
+    ],
+    [
+     "slowly grey",
+     "grey grey house may sat dog run mat,"
+    ],
+    [
+     "runs vet. mat, slowly may the grey",
+     "grey in fast sat the slowly run in mat,"
+    ],
+    [
+     "cat slowly Grey home mat, vet.",
+     "on slowly"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

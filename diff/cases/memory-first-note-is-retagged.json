@@ -1,0 +1,38 @@
+{
+ "case": "memory-first-note-is-retagged",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Ana adopted a grey cat from the shelter",
+     "time": "9:00 am on 1 May, 2023",
+     "analysis": {
+      "keywords": [
+       "cat",
+       "shelter"
+      ],
+      "context": "Ana got a pet",
+      "tags": [
+       "pets"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "strengthen"
+      ],
+      "tags": [
+       "pets",
+       "new"
+      ]
+     }
+    }
+   ],
+   "show": [
+    "calls",
+    "notes"
+   ]
+  }
+ }
+}

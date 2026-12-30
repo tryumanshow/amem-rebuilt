@@ -1,0 +1,65 @@
+{
+ "case": "shared-new-note-gets-new-tags",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Farid says: my sourdough bread did not rise",
+     "time": "7:00 am on 11 May, 2024",
+     "analysis": {
+      "keywords": [
+       "sourdough",
+       "bread"
+      ],
+      "context": "Farid fails at baking",
+      "tags": [
+       "baking"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Farid says: with warmer water the sourdough bread did rise",
+     "time": "7:00 am on 18 May, 2024",
+     "analysis": {
+      "keywords": [
+       "sourdough",
+       "bread",
+       "water"
+      ],
+      "context": "Farid finds the cause",
+      "tags": [
+       "baking",
+       "success"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "strengthen"
+      ],
+      "connect": [
+       0
+      ],
+      "tags": [
+       "baking",
+       "problem solved",
+       "temperature",
+       "bread: sourdough"
+      ]
+     }
+    }
+   ],
+   "show": [
+    "neighbours",
+    "notes"
+   ],
+   "note_fields": [
+    "content",
+    "time",
+    "context",
+    "tags"
+   ]
+  }
+ }
+}

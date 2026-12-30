@@ -1,0 +1,115 @@
+{
+ "case": "shared-link-two-separate-pairs",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Yusuf says: I bought a used violin",
+     "time": "6:00 pm on 1 October, 2024",
+     "analysis": {
+      "keywords": [
+       "violin"
+      ],
+      "context": "Yusuf wants to make music",
+      "tags": [
+       "music"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Marta says: my passport expires soon",
+     "time": "6:10 pm on 2 October, 2024",
+     "analysis": {
+      "keywords": [
+       "passport"
+      ],
+      "context": "Marta checks documents",
+      "tags": [
+       "documents"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Marta says: embassy clerks demanded biometric photographs",
+     "time": "6:20 pm on 8 October, 2024",
+     "analysis": {
+      "keywords": [
+       "embassy",
+       "biometric photographs"
+      ],
+      "context": "Embassy clerks want photographs",
+      "tags": [
+       "embassy"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "strengthen"
+      ],
+      "connect": [
+       1
+      ],
+      "tags": [
+       "embassy"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Olga says: fresh snow covers every mountain hut",
+     "time": "6:30 pm on 9 October, 2024",
+     "analysis": {
+      "keywords": [
+       "snow",
+       "hut"
+      ],
+      "context": "Olga describes winter",
+      "tags": [
+       "winter"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Yusuf says: broken strings ruined tonight's orchestra rehearsal",
+     "time": "6:40 pm on 12 October, 2024",
+     "analysis": {
+      "keywords": [
+       "broken strings",
+       "orchestra rehearsal"
+      ],
+      "context": "Broken strings at orchestra rehearsal",
+      "tags": [
+       "orchestra"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "strengthen"
+      ],
+      "connect": [
+       0
+      ],
+      "tags": [
+       "orchestra"
+      ]
+     }
+    }
+   ],
+   "queries": [
+    {
+     "text": "orchestra rehearsal with broken strings",
+     "k": 1
+    },
+    {
+     "text": "embassy clerks and biometric photographs",
+     "k": 1
+    }
+   ],
+   "show": [
+    "found"
+   ]
+  }
+ }
+}

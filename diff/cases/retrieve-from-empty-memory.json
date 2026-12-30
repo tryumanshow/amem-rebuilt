@@ -1,0 +1,18 @@
+{
+ "case": "retrieve-from-empty-memory",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [],
+   "queries": [
+    {
+     "text": "anything",
+     "k": 10
+    }
+   ],
+   "show": [
+    "found"
+   ]
+  }
+ }
+}

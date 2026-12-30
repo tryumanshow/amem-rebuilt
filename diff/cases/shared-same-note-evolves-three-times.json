@@ -1,0 +1,137 @@
+{
+ "case": "shared-same-note-evolves-three-times",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Wanda says: I applied for the job at the museum",
+     "time": "10:00 am on 6 January, 2025",
+     "analysis": {
+      "keywords": [
+       "job",
+       "museum"
+      ],
+      "context": "Wanda looks for work",
+      "tags": [
+       "career"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Wanda says: the museum invited me to an interview",
+     "time": "10:00 am on 13 January, 2025",
+     "analysis": {
+      "keywords": [
+       "museum",
+       "interview"
+      ],
+      "context": "Wanda moves one step on",
+      "tags": [
+       "career",
+       "interview"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "update_neighbor"
+      ],
+      "contexts": [
+       "First revision: the application led to an interview"
+      ],
+      "neighbour_tags": [
+       [
+        "career",
+        "round one"
+       ]
+      ]
+     }
+    },
+    {
+     "content": "Speaker Wanda says: the museum offered me the job",
+     "time": "10:00 am on 20 January, 2025",
+     "analysis": {
+      "keywords": [
+       "museum",
+       "offer"
+      ],
+      "context": "Wanda gets an offer",
+      "tags": [
+       "career",
+       "offer"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "update_neighbor"
+      ],
+      "contexts": [
+       "Second revision: the museum made an offer",
+       "Second revision: the museum made an offer"
+      ],
+      "neighbour_tags": [
+       [
+        "career",
+        "round two",
+        "offer"
+       ],
+       [
+        "career",
+        "round two",
+        "offer"
+       ]
+      ]
+     }
+    },
+    {
+     "content": "Speaker Wanda says: today was my first day at the museum",
+     "time": "6:00 pm on 3 February, 2025",
+     "analysis": {
+      "keywords": [
+       "museum",
+       "first day"
+      ],
+      "context": "Wanda starts to work",
+      "tags": [
+       "career",
+       "start"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "update_neighbor"
+      ],
+      "contexts": [
+       "Third revision: Wanda now works at the museum",
+       "Third revision: Wanda now works at the museum",
+       "Third revision: Wanda now works at the museum"
+      ],
+      "neighbour_tags": [
+       [
+        "employed"
+       ],
+       [
+        "employed"
+       ],
+       [
+        "employed"
+       ]
+      ]
+     }
+    }
+   ],
+   "show": [
+    "notes"
+   ],
+   "note_fields": [
+    "content",
+    "time",
+    "context",
+    "tags"
+   ]
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "case": "memory-neighbours-by-note-embedding",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Ana adopted a grey cat",
+     "time": "day 1",
+     "analysis": {
+      "keywords": [
+       "cat"
+      ],
+      "context": "A pet",
+      "tags": [
+       "pets"
+      ]
+     }
+    },
+    {
+     "content": "Boats sail over rivers",
+     "time": "day 2",
+     "analysis": {
+      "keywords": [
+       "water"
+      ],
+      "context": "On the river",
+      "tags": [
+       "travel"
+      ]
+     }
+    },
+    {
+     "content": "A grey pet sleeps",
+     "time": "day 3",
+     "analysis": {
+      "keywords": [
+       "boats",
+       "rivers",
+       "sail"
+      ],
+      "context": "Rivers with boats that sail",
+      "tags": [
+       "boats",
+       "rivers"
+      ]
+     }
+    }
+   ],
+   "show": [
+    "neighbours"
+   ]
+  }
+ }
+}

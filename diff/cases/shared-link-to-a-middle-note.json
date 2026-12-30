@@ -1,0 +1,88 @@
+{
+ "case": "shared-link-to-a-middle-note",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Emil says: my sister moved to Lisbon",
+     "time": "9:00 am on 2 May, 2024",
+     "analysis": {
+      "keywords": [
+       "sister",
+       "Lisbon"
+      ],
+      "context": "Emil talks of family",
+      "tags": [
+       "family"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Emil says: I signed up for a pottery class",
+     "time": "9:10 am on 9 May, 2024",
+     "analysis": {
+      "keywords": [
+       "pottery",
+       "class"
+      ],
+      "context": "Emil picks a new hobby",
+      "tags": [
+       "craft"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Rosa says: heavy rain flooded a parking garage",
+     "time": "9:20 am on 16 May, 2024",
+     "analysis": {
+      "keywords": [
+       "rain",
+       "garage"
+      ],
+      "context": "Rosa reports bad weather",
+      "tags": [
+       "weather"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Emil says: seven glazed clay bowls cracked inside the kiln",
+     "time": "9:30 am on 30 May, 2024",
+     "analysis": {
+      "keywords": [
+       "glazed bowls",
+       "clay",
+       "kiln"
+      ],
+      "context": "Glazed clay bowls cracked",
+      "tags": [
+       "kiln"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "strengthen"
+      ],
+      "connect": [
+       1
+      ],
+      "tags": [
+       "kiln"
+      ]
+     }
+    }
+   ],
+   "queries": [
+    {
+     "text": "glazed clay bowls cracked in the kiln",
+     "k": 1
+    }
+   ],
+   "show": [
+    "found"
+   ]
+  }
+ }
+}

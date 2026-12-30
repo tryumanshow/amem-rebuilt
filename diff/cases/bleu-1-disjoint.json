@@ -1,0 +1,25 @@
+{
+ "case": "bleu-1-disjoint",
+ "input": {
+  "call": "bleu_1",
+  "args": {
+   "pairs": [
+    [
+     "blue sky",
+     "green grass"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "one two three four five",
+     "six"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "case": "meteor-synonyms-of-the-paper",
+ "input": {
+  "call": "meteor",
+  "args": {
+   "pairs": [
+    [
+     "a big car",
+     "a large automobile"
+    ],
+    [
+     "Auto big",
+     "big car"
+    ],
+    [
+     "the car is big",
+     "the large auto is red"
+    ]
+   ],
+   "synonyms": {
+    "car": [
+     "auto",
+     "automobile"
+    ],
+    "auto": [
+     "car",
+     "automobile"
+    ],
+    "automobile": [
+     "car",
+     "auto"
+    ],
+    "big": [
+     "large"
+    ],
+    "large": [
+     "big"
+    ]
+   }
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

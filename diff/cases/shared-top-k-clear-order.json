@@ -1,0 +1,96 @@
+{
+ "case": "shared-top-k-clear-order",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Ravi says: my kayak drifted past the lighthouse",
+     "time": "7:00 am on 4 June, 2024",
+     "analysis": {
+      "keywords": [
+       "kayak",
+       "lighthouse"
+      ],
+      "context": "Ravi paddles a kayak near the lighthouse",
+      "tags": [
+       "kayak"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Ines says: the bakery sells almond croissants",
+     "time": "7:10 am on 5 June, 2024",
+     "analysis": {
+      "keywords": [
+       "bakery",
+       "almond croissants"
+      ],
+      "context": "Ines likes almond croissants",
+      "tags": [
+       "bakery"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Ravi says: kayak paddle repair needs epoxy glue",
+     "time": "7:20 am on 6 June, 2024",
+     "analysis": {
+      "keywords": [
+       "kayak paddle",
+       "epoxy glue",
+       "repair"
+      ],
+      "context": "Kayak paddle repair by epoxy glue",
+      "tags": [
+       "repair"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Tom says: chess club meets on Thursdays",
+     "time": "7:30 am on 7 June, 2024",
+     "analysis": {
+      "keywords": [
+       "chess club"
+      ],
+      "context": "Tom joins a chess club",
+      "tags": [
+       "chess"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Ines says: her violet orchid bloomed again",
+     "time": "7:40 am on 8 June, 2024",
+     "analysis": {
+      "keywords": [
+       "violet orchid"
+      ],
+      "context": "Ines grows a violet orchid",
+      "tags": [
+       "orchid"
+      ]
+     }
+    }
+   ],
+   "queries": [
+    {
+     "text": "almond croissants bakery",
+     "k": 1
+    },
+    {
+     "text": "epoxy glue repair kayak",
+     "k": 2
+    },
+    {
+     "text": "violet orchid",
+     "k": 1
+    }
+   ],
+   "show": [
+    "found"
+   ]
+  }
+ }
+}

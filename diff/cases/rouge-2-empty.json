@@ -1,0 +1,37 @@
+{
+ "case": "rouge-2-empty",
+ "input": {
+  "call": "rouge_2",
+  "args": {
+   "pairs": [
+    [
+     "",
+     "photography"
+    ],
+    [
+     "photography",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "   ",
+     "photography"
+    ],
+    [
+     "?!",
+     "photography"
+    ],
+    [
+     "...",
+     "..."
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "case": "shared-link-to-the-first-note",
+ "input": {
+  "call": "memory",
+  "args": {
+   "turns": [
+    {
+     "content": "Speaker Noor says: we planted an apple sapling behind our house",
+     "time": "4:00 pm on 3 March, 2024",
+     "analysis": {
+      "keywords": [
+       "sapling",
+       "apple"
+      ],
+      "context": "Noor starts an orchard",
+      "tags": [
+       "garden"
+      ]
+     }
+    },
+    {
+     "content": "Speaker Noor says: juicy fruit filled seven wicker baskets",
+     "time": "5:00 pm on 21 September, 2024",
+     "analysis": {
+      "keywords": [
+       "fruit",
+       "baskets"
+      ],
+      "context": "Seven baskets of juicy fruit",
+      "tags": [
+       "harvest"
+      ]
+     },
+     "update": {
+      "should_evolve": true,
+      "actions": [
+       "strengthen"
+      ],
+      "connect": [
+       0
+      ],
+      "tags": [
+       "harvest"
+      ]
+     }
+    }
+   ],
+   "queries": [
+    {
+     "text": "juicy fruit in wicker baskets",
+     "k": 1
+    }
+   ],
+   "show": [
+    "found"
+   ]
+  }
+ }
+}

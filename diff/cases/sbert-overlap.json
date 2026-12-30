@@ -1,0 +1,49 @@
+{
+ "case": "sbert-overlap",
+ "input": {
+  "call": "sbert",
+  "args": {
+   "pairs": [
+    [
+     "photography",
+     "photography"
+    ],
+    [
+     "He took up photography",
+     "photography"
+    ],
+    [
+     "photography",
+     "He took up photography in October"
+    ],
+    [
+     "the cat sat on the mat",
+     "the cat is on the mat"
+    ],
+    [
+     "the the the the",
+     "the cat the dog"
+    ],
+    [
+     "mat the on sat cat the",
+     "the cat sat on the mat"
+    ],
+    [
+     "7 May 2023",
+     "May 7, 2023"
+    ],
+    [
+     "He took up photography in October",
+     "took up photography"
+    ],
+    [
+     "the grey cat",
+     "the grey cat of Ana broke the grey vase"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-06
+ }
+}

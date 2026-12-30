@@ -1,0 +1,16 @@
+{
+ "case": "table-k-gpt-4o-mini",
+ "input": {
+  "call": "table_top_k",
+  "args": {
+   "model": "GPT-4o-mini",
+   "categories": [
+    "multi_hop",
+    "temporal",
+    "open_domain",
+    "single_hop",
+    "adversarial"
+   ]
+  }
+ }
+}

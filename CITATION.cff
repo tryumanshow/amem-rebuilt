@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, cite it, and cite the paper it implements."
+type: software
+title: "amem"
+authors:
+  - family-names: "Ryu"
+    given-names: "Seungwoo"
+    website: "https://github.com/tryumanshow"
+repository-code: "https://github.com/tryumanshow/amem-rebuilt"
+references:
+  - type: article
+    title: "A-MEM: Agentic Memory for LLM Agents"
+    authors:
+      - family-names: "Xu"
+        given-names: "Wujiang"
+      - family-names: "Liang"
+        given-names: "Zujie"
+      - family-names: "Mei"
+        given-names: "Kai"
+      - family-names: "Gao"
+        given-names: "Hang"
+      - family-names: "Tan"
+        given-names: "Juntao"
+      - family-names: "Zhang"
+        given-names: "Yongfeng"
+    year: 2025
+    url: "https://arxiv.org/abs/2502.12110"
+    identifiers:
+      - type: other
+        value: "arXiv:2502.12110"
