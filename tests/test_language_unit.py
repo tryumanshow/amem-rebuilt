@@ -77,7 +77,10 @@ def test_empty_part_of_an_analysis_is_an_error(empty_part: dict[str, Any]) -> No
         parse_reply(json.dumps({**analysis, **empty_part}), NoteAnalysis)
 
 
-@pytest.mark.parametrize("missing", ["actions", "suggested_connections", "tags_to_update"])
+@pytest.mark.parametrize(
+    "missing",
+    ["actions", "suggested_connections", "tags_to_update", "new_context_neighborhood", "new_tags_neighborhood"],
+)
 def test_decision_to_evolve_needs_every_printed_field(missing: str) -> None:
     whole: dict[str, Any] = {"should_evolve": True, "actions": [], "suggested_connections": [], "tags_to_update": []}
     whole |= {"new_context_neighborhood": [], "new_tags_neighborhood": []}
