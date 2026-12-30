@@ -7,6 +7,9 @@ conv-49. The data is not part of this repository. The model is `gpt-4o-mini-2024
 
 F1 is the paper's: how far the words of the answer match the words of the expected answer, from 0 to 100. 389 of the 500 questions
 have an answer in the conversation. For the other 111 the right reply is that there is none, so the main numbers leave them out.
+The scores count each different word once, as the authors' evaluation does. `f1_score` in this package also counts repeated words. On the
+389 questions it gives 0.1 to 0.8 points more, and the rows of each table keep their order.
+
 Intervals are 95%, paired by question. They cover only the variation between questions, not that from building the memory again or
 from asking on another day.
 
@@ -134,6 +137,11 @@ were asked one after the other, in a random order. All 1,500 requests were answe
 - **Both limits lower the score, so the default has none.** Two comparisons were made and the intervals were not widened for that.
 - Fewer notes help on the 111 questions without an answer: 35.2 without a limit, 41.4 with it (+6.2, -1.7 to +14.1) and 57.6 with
   k = 10 (+22.4, +12.8 to +32.0).
+- **With 10 notes the model often does not see the evidence.** LoCoMo marks the turns that hold the answer, and each turn is one note. We
+  counted a question when all of its marked turns were among the notes that the answering call read, retrieved or linked. Two of the 389
+  questions have no marked turn, so 387 are left. All the evidence was read for 350 of them by default, for 285 with the limit, and for 178
+  with the limit and k = 10. Compared with the default, k = 10 scores 22.0 points lower (-27.4 to -16.6) on the 172 questions that lost
+  evidence, and 2.9 lower (-6.3 to +0.5) on the 178 that kept it.
 - **The default scored 2.4 points higher than on the first day** (+0.5 to +4.3), from the same notes in the same order. The first
   numbers stay in the table above, because the whole conversation and the authors' code were measured then.
 

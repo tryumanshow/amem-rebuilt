@@ -36,6 +36,95 @@ Only the first row shows how much we got right from the paper alone.
 |---|---|---|---|
 | Speed of adding and searching notes, with 10,000 notes | `.venv/bin/python tools/prod/bench.py` | none | yes |
 
+## Where our numbers are far from the paper's or the authors' code's
+
+- **Compared with other methods / This memory, default / F1, 111 questions without one, beside Paper: its memory:** not given in the paper, 35.2464 here
+- **When it reads less / This memory, default / F1, 111 questions without one, beside Paper: its memory:** not given in the paper, 35.2464 here
+- **When it reads less / With the authors' limit on linked notes (how) / F1, 111 questions without one, beside Paper: its memory:** not given in the paper, 41.4401 here
+- **When it reads less / With that limit and 10 retrieved notes / F1, 111 questions without one, beside Paper: its memory:** not given in the paper, 57.649 here
+- **Compared with other methods / Our run: no memory, whole conversation in the prompt / F1, 111 questions without one, beside Paper: no memory, whole conversation in the prompt:** not given in the paper, 28.0054 here
+
+The two values do not measure the same thing. The paper has scores for these questions, 50.03 with its memory and 69.23 with the whole conversation, but they were graded the opposite way.
+
+- Checked grading: For questions without an answer, the evaluation behind the paper's numbers counted the plausible false answer as correct. We count "not mentioned" as correct.
+
+- **Compared with other methods / This memory, default / Input tokens per question, beside Paper: its memory:** 2,520 in the paper, 28,180.7 here
+- **When it reads less / This memory, default / Input tokens per question, beside Paper: its memory:** 2,520 in the paper, 28,180.7 here
+- **When it reads less / With the authors' limit on linked notes (how) / Input tokens per question, beside Paper: its memory:** 2,520 in the paper, 14,896.2 here
+
+Cause not known. The default reads every linked note. The paper gives no limit on them and does not say how it counts tokens, so the cause of its low count is not known.
+
+- Checked grading: Our tokens are those that the API counts for the call that answers. The paper reports the average token length for answering one question.
+- Checked data and averaging: We asked 500 questions about 3 of the 10 conversations. The paper reports one average for each question type; we weighted those by the number of our questions.
+- Checked prompts and settings: k is from Table 8 of the paper. The paper prints no answering prompt, so the one from the authors' code was used. It says that linked notes are read too, and gives no limit.
+- Checked newer versions of the paper, the authors' issues and latest code: Version 11 is the latest on arXiv. Its GPT-4o-mini scores, tokens and k are those of version 10. None of the issues we read in the authors' repository explains the difference.
+- Checked a sample of wrong answers: In 15 sampled answers of the default that scored under 20, most name another fact. Two give a relative date such as "next month" where a date was expected.
+- Checked the authors' code under the same conditions: On the same questions the authors' code reads 11,582 tokens with k from Table 8 and 2,747 with 10 notes. The paper's count is closer to the second.
+- Checked our own code: The default adds every linked note, about 204 per question, as the paper describes. The authors' code stops after a limit.
+
+- **When it reads less / This memory, default / F1, 389 questions with an answer, beside Paper: its memory:** 39.1475 in the paper, 42.6373 here
+
+Cause not known. The score is higher than the paper's on this day and about the same on the first day. The cause is not known.
+
+- Checked grading: The scores use the authors' F1, which counts each word once. The package's own f1_score also counts repeated words. It gives 0.1 to 0.8 points more on the 389 questions and keeps the order of the rows.
+- Checked data and averaging: We asked 500 questions about 3 of the 10 conversations. The paper reports one average for each question type; we weighted those by the number of our questions.
+- Checked prompts and settings: k is from Table 8 of the paper. The paper prints no answering prompt, so the one from the authors' code was used. It says that linked notes are read too, and gives no limit.
+- Checked newer versions of the paper, the authors' issues and latest code: Version 11 is the latest on arXiv. Its GPT-4o-mini scores, tokens and k are those of version 10. None of the issues we read in the authors' repository explains the difference.
+- Checked a sample of wrong answers: In 15 sampled answers of the default that scored under 20, most name another fact. Two give a relative date such as "next month" where a date was expected.
+- Checked the authors' code under the same conditions: On the same questions the authors' code scores 35.5 with k from Table 8 and 30.6 with 10 notes. The paper's score is closer to the first.
+- Checked our own code: The same memory scored 40.3 two days earlier. The two days differ by 2.4 points. No departure from the paper was found that would raise the score.
+
+- **When it reads less / With that limit and 10 retrieved notes / F1, 389 questions with an answer, beside Paper: its memory:** 39.1475 in the paper, 31.045 here
+
+Cause not known. With the limit and 10 notes the tokens are close to the paper's and the score is lower. The authors' code does the same with 10 notes. The cause of the gap to the paper is not known.
+
+- Checked grading: The scores use the authors' F1, which counts each word once. The package's own f1_score also counts repeated words. It gives 0.1 to 0.8 points more on the 389 questions and keeps the order of the rows.
+- Checked data and averaging: We asked 500 questions about 3 of the 10 conversations. The paper reports one average for each question type; we weighted those by the number of our questions.
+- Checked prompts and settings: k is from Table 8 of the paper. The paper prints no answering prompt, so the one from the authors' code was used. It says that linked notes are read too, and gives no limit.
+- Checked newer versions of the paper, the authors' issues and latest code: Version 11 is the latest on arXiv. Its GPT-4o-mini scores, tokens and k are those of version 10. None of the issues we read in the authors' repository explains the difference.
+- Checked a sample of wrong answers: 30 sampled answers that scored 0 with 10 notes were read. For 18 of them, none of the notes with the evidence had been read by the answering call.
+- Checked the authors' code under the same conditions: On the same questions the authors' code scores 35.5 with k from Table 8 and 30.6 with 10 notes. The paper's score is closer to the first.
+- Checked our own code: Every note with the evidence was read for 178 of 387 questions with 10 notes, and for 350 by default. Where notes were lost, the score fell by 22.0 points. With 10 notes each, this code scores 0.5 points above the authors' (-2.4 to +3.3), on different days.
+
+- **Compared with other methods / Our run: no memory, whole conversation in the prompt / F1, 389 questions with an answer, beside Paper: no memory, whole conversation in the prompt:** 29.8954 in the paper, 32.9446 here
+
+Cause not known. The whole conversation scores higher here than in the paper on questions about time (35.3 against 18.41) and lower on single hop and multi hop. The cause is not known.
+
+- Checked grading: The scores use the authors' F1, which counts each word once. The package's own f1_score also counts repeated words. It gives 0.1 to 0.8 points more on the 389 questions and keeps the order of the rows.
+- Checked data and averaging: We asked 500 questions about 3 of the 10 conversations. The paper reports one average for each question type; we weighted those by the number of our questions.
+- Checked prompts and settings: k is from Table 8 of the paper. The paper prints no answering prompt, so the one from the authors' code was used. It says that linked notes are read too, and gives no limit.
+- Checked newer versions of the paper, the authors' issues and latest code: Version 11 is the latest on arXiv. Its GPT-4o-mini scores, tokens and k are those of version 10. None of the issues we read in the authors' repository explains the difference.
+- Checked a sample of wrong answers: In 15 sampled answers that scored under 20, most name another fact. Two give a relative date.
+- Checked our own code: This row does not use the memory: the whole conversation goes into the prompt. No fault was found in how it is built.
+- Not checked, the authors' code under the same conditions: The authors' code was run only with its memory, not with the whole conversation in the prompt.
+
+- **Compared with other methods / This memory, default / F1, 389 questions with an answer, beside The authors' code:** 35.4778 with the authors' code, 40.2531 here
+- **When it reads less / This memory, default / F1, 389 questions with an answer, beside The authors' code:** 35.4778 with the authors' code, 42.6373 here
+
+The two values do not measure the same thing. The two rows do not read the same notes: the default has no limit on linked notes and the authors' code has one. The row with that limit is the one to compare.
+
+- Checked grading: The scores use the authors' F1, which counts each word once. The package's own f1_score also counts repeated words. It gives 0.1 to 0.8 points more on the 389 questions and keeps the order of the rows.
+- Checked data and averaging: Both rows are the same 500 questions about the same 3 conversations, answered with the same prompt.
+- Checked prompts and settings: The default adds every linked note, and the authors' code stops after a limit. With that limit here, the differences are +2.9 (-0.1 to +5.9) on the 389 questions and -4.4 (-13.0 to +4.2) on the other 111, and the tokens are 14,896 against 11,582. The runs are from different days.
+
+- **Compared with other methods / This memory, default / F1, 111 questions without one, beside The authors' code:** 45.8502 with the authors' code, 35.2464 here
+- **When it reads less / This memory, default / F1, 111 questions without one, beside The authors' code:** 45.8502 with the authors' code, 35.2464 here
+
+The two values do not measure the same thing. The two rows do not read the same notes: the default has no limit on linked notes and the authors' code has one. The row with that limit is the one to compare.
+
+- Checked grading: Both rows count "not mentioned" as correct for these questions.
+- Checked data and averaging: Both rows are the same 500 questions about the same 3 conversations, answered with the same prompt.
+- Checked prompts and settings: The default adds every linked note, and the authors' code stops after a limit. With that limit here, the differences are +2.9 (-0.1 to +5.9) on the 389 questions and -4.4 (-13.0 to +4.2) on the other 111, and the tokens are 14,896 against 11,582. The runs are from different days.
+
+- **Compared with other methods / This memory, default / Input tokens per question, beside The authors' code:** 11,582.1 with the authors' code, 28,180.7 here
+- **When it reads less / This memory, default / Input tokens per question, beside The authors' code:** 11,582.1 with the authors' code, 28,180.7 here
+
+The two values do not measure the same thing. The two rows do not read the same notes: the default has no limit on linked notes and the authors' code has one. The row with that limit is the one to compare.
+
+- Checked grading: Both token counts are those of the API for the call that answers.
+- Checked data and averaging: Both rows are the same 500 questions about the same 3 conversations, answered with the same prompt.
+- Checked prompts and settings: The default adds every linked note, and the authors' code stops after a limit. With that limit here, the differences are +2.9 (-0.1 to +5.9) on the 389 questions and -4.4 (-13.0 to +4.2) on the other 111, and the tokens are 14,896 against 11,582. The runs are from different days.
+
 ## Deviations (tagged in code)
 
 - **Eq. 7 “This evolution process can be formally expressed as: mj ← LLM(mn ∥Mnear …”** Decision: Ps3, the more specific source (the choice on Eq. 7 vs Ps3) | One call per new note decides on all neighbours together, as Ps3 lays it out, while Eq. 7 writes one call per neighbour. `[ours]`
@@ -437,17 +526,17 @@ Spec disputes raised during implementation: 18 (12 test fixed, 6 test kept).
 
 ## Code quality (static evaluation)
 
-Scored by the evaluate-code script on five areas; the gate requires every scored area ≥ 75 and the overall ≥ 85. Overall **89.7**. 0 score correction(s) were accepted, each only after every cross-model verifier agreed the script misjudged that item.
+Scored by the evaluate-code script on five areas; the gate requires every scored area ≥ 75 and the overall ≥ 85. Overall **89.8**. 0 score correction(s) were accepted, each only after every cross-model verifier agreed the script misjudged that item.
 
 | area | score |
 |---|---|
 | coding habits | 88.8 |
 | readability | 91.0 |
 | structure | 96.3 |
-| collaboration | 84.6 |
+| collaboration | 85.3 |
 | performance and stability | 87.9 |
 
-Scope: the product package `src/amem` and its tests. Measurement and tooling code outside it (diff, repro, benchmark scripts) was scored separately and does not gate: overall 82.8.
+Scope: the product package `src/amem` and its tests. Measurement and tooling code outside it (diff, repro, benchmark scripts) was scored separately and does not gate: overall 83.0.
 
 ## Taken from the paper
 
