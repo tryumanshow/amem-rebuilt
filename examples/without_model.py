@@ -2,7 +2,7 @@
 
 import json
 
-from amem import AgenticMemory, ModelRequest
+from amem import AgenticMemory
 from amem.language.scripted import ScriptedModel, WordHashEncoder
 
 REPLIES = {
@@ -12,12 +12,7 @@ REPLIES = {
     "answer": {"answer": "photography"},
 }
 
-
-def write_reply(request: ModelRequest) -> str:
-    return json.dumps(REPLIES[request.step])
-
-
-memory = AgenticMemory(ScriptedModel(write_reply), WordHashEncoder())
+memory = AgenticMemory(ScriptedModel(lambda request: json.dumps(REPLIES[request.step])), WordHashEncoder())
 memory.add("Nora says: I have started taking photos.", time="3 October, 2023")
 memory.add("Nora says: One of my photos won a prize!", time="14 November, 2023")
 print(memory.notes[0].links)

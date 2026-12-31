@@ -60,7 +60,7 @@ uv sync
 
 import json
 
-from amem import AgenticMemory, ModelRequest
+from amem import AgenticMemory
 from amem.language.scripted import ScriptedModel, WordHashEncoder
 
 REPLIES = {
@@ -70,12 +70,7 @@ REPLIES = {
     "answer": {"answer": "photography"},
 }
 
-
-def write_reply(request: ModelRequest) -> str:
-    return json.dumps(REPLIES[request.step])
-
-
-memory = AgenticMemory(ScriptedModel(write_reply), WordHashEncoder())
+memory = AgenticMemory(ScriptedModel(lambda request: json.dumps(REPLIES[request.step])), WordHashEncoder())
 memory.add("Nora says: I have started taking photos.", time="3 October, 2023")
 memory.add("Nora says: One of my photos won a prize!", time="14 November, 2023")
 print(memory.notes[0].links)
@@ -130,16 +125,9 @@ print(memory.answer("Which hobby did Nora start?").text)
 I have started taking photos.
 ```
 
-새로 받은 레포에서 실제 모델로 한 번 실행한 결과입니다 (OpenAI API의 `gpt-4o-mini`, 2026-12-30). 모델의 답변은 실행할 때마다 다를 수 있습니다. Claude API의 `claude-haiku-5-5` 모델로도 한 번 실행했습니다. 그때 바꾼 줄: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())`
+새로 받은 레포에서 실제 모델로 한 번 실행한 결과입니다 (OpenAI API의 `gpt-4o-mini`, 2026-12-30). 모델의 답변은 실행할 때마다 다를 수 있습니다. Claude API의 `claude-haiku-5-5` 모델로도 한 번 실행했습니다. 그때 바꾼 줄: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())` 테스트하지 않은 호출 방식: `codex exec` (`CodexModel`, 로그인한 `codex` 명령 필요), 로컬 모델과 그 밖의 모델 (`LiteLLMModel`, extra `litellm` 필요); `claude -p` (`ClaudeCodeModel`, 로그인한 `claude` 명령 필요). 이 예제는 마지막 수정 전에만 실행해 봤고, 수정한 뒤로는 실행하지 않았습니다.
 
-테스트하지 않은 호출 방식:
-
-- `claude -p` (`ClaudeCodeModel`, 로그인한 `claude` 명령 필요). 이 예제는 마지막 수정 전에만 실행해 봤고, 수정한 뒤로는 실행하지 않았습니다.
-- `codex exec` (`CodexModel`, 로그인한 `codex` 명령 필요), 로컬 모델과 그 밖의 모델 (`LiteLLMModel`, extra `litellm` 필요)
-
-`claude -p` 방식은 본인의 Claude 로그인을 사용하므로 개인 연구용입니다. 제품이나 서비스, 다른 사람의 요청을 처리할 때는 API 키가 필요합니다 ([약관](https://code.claude.com/docs/en/legal-and-compliance)).
-
-다시 측정할 수 있는 것: 노트가 10,000개일 때의 추가 및 검색 속도. 명령과 비용은 [REPLICATION.md](REPLICATION.md#measure-again)(영어)에 있습니다.
+`claude -p` 방식은 본인의 Claude 로그인을 사용하므로 개인 연구용입니다. 제품이나 서비스, 다른 사람의 요청을 처리할 때는 API 키가 필요합니다 ([약관](https://code.claude.com/docs/en/legal-and-compliance)). 다시 측정할 수 있는 것: 노트가 10,000개일 때의 추가 및 검색 속도. 명령과 비용은 [REPLICATION.md](REPLICATION.md#measure-again)(영어)에 있습니다.
 
 ## 내 코드에 넣기
 
@@ -211,6 +199,18 @@ Notes:
 | 연결 생성 (§3.2) | 가장 비슷한 노트 10개를 모델에 보여 주면, 모델이 그중에서 연결할 노트를 고릅니다. | [`link_notes`](src/amem/memory/_note_changes.py#L19-L41) | [links follow the decision of the model](tests/spec/test_agentic_memory.py#L39-L47) |
 | 메모리 진화(memory evolution) (§3.3) | 모델을 한 번 더 호출합니다. 이때 모델은 연결을 추가하거나, 새 노트의 태그를 바꾸거나, 이웃 노트의 맥락과 태그와 키워드를 고칩니다. 고친 노트는 임베딩을 다시 계산합니다. | [`evolve_notes`](src/amem/memory/_note_changes.py#L44-L72) | [stored notes change only when the model decides](tests/spec/test_agentic_memory.py#L50-L65) |
 | 검색 (§3.4) | 가장 비슷한 노트 k개를 찾고, 그 노트에 연결된 노트까지 함께 가져옵니다. | [`AgenticMemory.retrieve`](src/amem/memory/agentic_memory.py#L216-L236) | [linked notes follow the most similar ones](tests/spec/test_agentic_memory_p4.py#L238-L261) |
+
+## 아키텍처
+
+- **모듈러 모놀리스(modular monolith):** 내 프로세스 안에서 도는 라이브러리 하나이고, 단위마다 폴더가 따로 있습니다 ([`AgenticMemory`](src/amem/memory/agentic_memory.py#L101-L435)).
+- **포트와 어댑터(ports and adapters):** 기억을 다루는 코드는 모델, 인코더, 저장소의 규격만 알고, 실제 연결은 제공자별 클래스가 맡습니다 ([`LanguageModel`](src/amem/language/contracts.py#L80-L92), [`OpenAIModel`](src/amem/providers/openai_model.py#L30-L64)).
+- **import 방향**은 왼쪽에서 오른쪽뿐이고 테스트로 확인합니다: `demo` → `providers`, `metrics`, `memory` → `settings`, `language`, `stores` → `notes`. 저장소의 규격은 저장소 구현과 같은 폴더에 있습니다. `AgenticMemory`는 사용량 집계와 로그까지 맡고 있고, 이를 분리하라는 리뷰 지적이 남아 있습니다. 아래 이유는 설계를 확정한 뒤에 적었습니다.
+
+| 선택 | 이유 | 고르지 않은 방법 | 대가 | 누구의 이유 |
+|---|---|---|---|---|
+| 노트를 SQLite 파일 하나에, 또는 프로세스 안에만 둡니다. | 따로 띄울 서버가 없습니다. 새 노트와 그 때문에 바뀐 노트는 함께 저장되거나 아예 저장되지 않습니다. | 서비스로 따로 띄우는 벡터 데이터베이스. | 검색할 때마다 모든 노트와 비교하므로 노트가 늘수록 느려집니다. | 우리 |
+| 저장할 때마다 개정 번호를 확인하고, 다른 쪽이 먼저 저장했으면 `add`를 다시 시작합니다. | 새 노트가 옛 노트를 바꿀 수 있어서, 동시에 저장하면 서로의 변경을 덮어쓸 수 있습니다. | 모델이 답하는 동안 파일을 잠그는 방법. | 충돌이 나면 `add`가 모델을 다시 호출할 수 있습니다. | 우리 |
+| 저자 코드가 다르게 하는 부분은 `official.py` 한 모듈에 모았습니다. | 기본 동작은 논문을 따르면서, 저자 방식으로도 실행할 수 있습니다. | 단계마다 스위치를 넣는 방법. | 일부 단계는 두 벌이라 둘 다 관리해야 합니다. | 우리 |
 
 ## 논문이 명확하지 않은 부분과 우리의 선택
 

@@ -60,7 +60,7 @@ Save this as `without_model.py` in the repository root:
 
 import json
 
-from amem import AgenticMemory, ModelRequest
+from amem import AgenticMemory
 from amem.language.scripted import ScriptedModel, WordHashEncoder
 
 REPLIES = {
@@ -70,12 +70,7 @@ REPLIES = {
     "answer": {"answer": "photography"},
 }
 
-
-def write_reply(request: ModelRequest) -> str:
-    return json.dumps(REPLIES[request.step])
-
-
-memory = AgenticMemory(ScriptedModel(write_reply), WordHashEncoder())
+memory = AgenticMemory(ScriptedModel(lambda request: json.dumps(REPLIES[request.step])), WordHashEncoder())
 memory.add("Nora says: I have started taking photos.", time="3 October, 2023")
 memory.add("Nora says: One of my photos won a prize!", time="14 November, 2023")
 print(memory.notes[0].links)
@@ -130,16 +125,9 @@ It prints:
 I have started taking photos.
 ```
 
-We ran this once with the real model from a fresh clone (`gpt-4o-mini` through the OpenAI API, 2026-12-30). Model output can differ from run to run. It also ran once with `claude-haiku-5-5` through the Claude API, with these lines instead: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())`
+We ran this once with the real model from a fresh clone (`gpt-4o-mini` through the OpenAI API, 2026-12-30). Model output can differ from run to run. It also ran once with `claude-haiku-5-5` through the Claude API, with these lines instead: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())` Not tested: `codex exec` (`CodexModel`, requires the `codex` command, signed in), local and other models (`LiteLLMModel`, requires the `litellm` extra); `claude -p` (`ClaudeCodeModel`, requires the `claude` command, signed in). This example ran with it before the last changes. It has not been run since.
 
-Not tested:
-
-- `claude -p` (`ClaudeCodeModel`, requires the `claude` command, signed in). This example ran with it before the last changes. It has not been run since.
-- `codex exec` (`CodexModel`, requires the `codex` command, signed in), local and other models (`LiteLLMModel`, requires the `litellm` extra)
-
-The option that runs `claude -p` uses your own Claude sign-in. It is for personal research only: a product, a service or other people's requests need an API key ([terms](https://code.claude.com/docs/en/legal-and-compliance)).
-
-You can measure this again: Speed of adding and searching notes, with 10,000 notes. The commands and their cost are in [REPLICATION.md](REPLICATION.md#measure-again).
+The option that runs `claude -p` uses your own Claude sign-in. It is for personal research only: a product, a service or other people's requests need an API key ([terms](https://code.claude.com/docs/en/legal-and-compliance)). You can measure this again: Speed of adding and searching notes, with 10,000 notes. The commands and their cost are in [REPLICATION.md](REPLICATION.md#measure-again).
 
 ## Use it in your own code
 
@@ -211,6 +199,18 @@ Notes:
 | Link generation (§3.2) | The model gets the 10 most similar notes and picks which ones to link. | [`link_notes`](src/amem/memory/_note_changes.py#L19-L41) | [links follow the decision of the model](tests/spec/test_agentic_memory.py#L39-L47) |
 | Memory evolution (§3.3) | One more call can add links, replace the new note's tags, and rewrite the context, tags and keywords of its neighbors. The neighbors are then embedded again. | [`evolve_notes`](src/amem/memory/_note_changes.py#L44-L72) | [stored notes change only when the model decides](tests/spec/test_agentic_memory.py#L50-L65) |
 | Retrieval (§3.4) | Returns the k most similar notes and the notes linked to them. | [`AgenticMemory.retrieve`](src/amem/memory/agentic_memory.py#L216-L236) | [linked notes follow the most similar ones](tests/spec/test_agentic_memory_p4.py#L238-L261) |
+
+## Architecture
+
+- **Modular monolith:** one library that runs inside your process, with a folder for each part ([`AgenticMemory`](src/amem/memory/agentic_memory.py#L101-L435)).
+- **Ports and adapters:** the memory knows only contracts for the model, the encoder and the store, and a class for each provider fulfils them ([`LanguageModel`](src/amem/language/contracts.py#L80-L92), [`OpenAIModel`](src/amem/providers/openai_model.py#L30-L64)).
+- **Direction of imports**, from left to right only, checked by a test: `demo` → `providers`, `metrics`, `memory` → `settings`, `language`, `stores` → `notes`. The contract for stores is in the same folder as the stores. `AgenticMemory` also does accounting and logging, which a review suggested to move out. We wrote the reasons below down only after the design was fixed.
+
+| Choice | Why | What we did not choose | What it costs | Whose reason |
+|---|---|---|---|---|
+| Notes live in one SQLite file, or only in the process. | There is no server to run. A new note and the notes it changes are saved together or not at all. | A vector database that runs as a service. | Every search compares all notes, so it gets slower as notes are added. | ours |
+| Each write checks a revision number. If someone else wrote first, the `add` starts again. | A new note can change older notes, so two writers could overwrite each other. | A lock on the file while the model answers. | After a conflict, an `add` can call the model again. | ours |
+| What the authors' code does differently is in one module, `official.py`. | The default follows the paper, and you can still run the authors' way. | A switch inside each step. | Some steps exist twice, and both versions need upkeep. | ours |
 
 ## Where the paper is unclear, and what we chose
 
