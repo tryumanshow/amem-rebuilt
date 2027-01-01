@@ -7,7 +7,7 @@ from amem.language.contracts import ModelRequest
 from amem.language.scripted import ScriptedModel, WordHashEncoder
 from amem.providers import openai_model, sentence_encoder
 
-# What real models replied when the examples were run once with them: gpt-4o-mini to the question, claude-haiku-5-5
+# What real models replied when the examples were run once with them: gpt-6-luna to the question, claude-haiku-5-5
 # to the rest. The analyses are shortened.
 PHOTOS = {
     "keywords": ["photography", "starting a new hobby", "taking photos"],
@@ -30,7 +30,7 @@ EVOLUTION = {
 REPLIES = {
     "link": {"suggested_connections": ["1"]},
     "evolution": EVOLUTION,
-    "answer": {"answer": "I have started taking photos."},
+    "answer": {"answer": "Taking photos"},
 }
 
 

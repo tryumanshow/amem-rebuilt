@@ -20,6 +20,6 @@ def chat(memory: AgenticMemory, question: str) -> str:
     return answer
 
 
-memory = AgenticMemory(OpenAIModel("gpt-4o-mini"), SentenceEncoder(), SqliteNoteStore("agent.db"))
+memory = AgenticMemory(OpenAIModel("gpt-6-luna"), SentenceEncoder(), SqliteNoteStore("agent.db"))
 chat(memory, "I have a border collie called Rex.")
 chat(memory, "What breed is my dog?")

@@ -34,7 +34,7 @@ class OpenAIModel:
         """Choose the model.
 
         Args:
-            model_name: Name of the model, for example `gpt-4o-mini`.
+            model_name: Name of the model, for example `gpt-6-luna`.
             client: An `openai.OpenAI` client; by default one that reads `OPENAI_API_KEY`, with a time limit
                 and repeated tries after passing failures.
         """

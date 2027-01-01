@@ -8,7 +8,7 @@ All are in `amem.providers`:
 
 | Model | Class | Needs |
 |---|---|---|
-| GPT, OpenAI API | `openai_model.OpenAIModel("gpt-4o-mini")` | extra `openai`, `OPENAI_API_KEY` |
+| GPT, OpenAI API | `openai_model.OpenAIModel("gpt-6-luna")` | extra `openai`, `OPENAI_API_KEY` |
 | Claude, Claude API | `anthropic_model.AnthropicModel("claude-haiku-5-5")` | extra `anthropic`, `ANTHROPIC_API_KEY` |
 | Claude, your own login | `claude_code_model.ClaudeCodeModel("claude-haiku-5-5")` | the `claude` command, logged in |
 | GPT, your own login | `codex_model.CodexModel("gpt-6-sol")` | the `codex` command, logged in |
@@ -37,7 +37,7 @@ from amem.providers.sentence_encoder import SentenceEncoder
 
 def open_agent_memory(file: Path) -> AgenticMemory:
     """Open the memory in a file, which keeps it after a restart. Choose your own model here."""
-    return AgenticMemory(OpenAIModel("gpt-4o-mini"), SentenceEncoder(), SqliteNoteStore(file))
+    return AgenticMemory(OpenAIModel("gpt-6-luna"), SentenceEncoder(), SqliteNoteStore(file))
 
 
 def recall(memory: AgenticMemory, question: str, max_characters: int = 8000) -> str:
@@ -60,7 +60,7 @@ def store(memory: AgenticMemory, question: str, answer: str) -> None:
 ```
 
 - Call `recall` before the answer and put the text it returns into the prompt. It calls no language model. In a program that keeps running it took 0.04 seconds.
-- Call `store` after the answer. It took 2 to 6 seconds with `gpt-4o-mini`, so run it in the background or from a queue.
+- Call `store` after the answer. It took 3 to 12 seconds in six calls with `gpt-6-luna`, so run it in the background or from a queue.
 - Every matching note brings the notes linked to it. `max_characters` keeps the prompt short and leaves out the notes that match least.
 - The memory stores every turn, including a turn without useful content. If such notes get in the way, store only the turns worth keeping.
 

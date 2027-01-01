@@ -34,7 +34,7 @@ This table is from a different day than the first one. We asked the same memory 
 - **Reading more makes the memory worse at saying that there is no answer.** For these questions, the model chooses between "not mentioned in the conversation" and a plausible false answer. By default, it gave the false answer to 73 of the 111 questions and said "not mentioned" for only 38. With 10 notes, it said so for 64. The default's lower score than the authors' code here is no longer certain once their limit is applied (measured on different days).
 - Against the first table, which is from a different day: with the limit, the memory reads 8% less than the whole conversation on average and scores 5.5 points higher (+2.9 to +8.1). It scores 2.9 above the authors' code, but that interval includes 0 (-0.1 to +5.9). The default alone moved by 2.4 points between the two days.
 
-- **Models:** we used `gpt-4o-mini`. The paper uses GPT-4o-mini, GPT-4o, Qwen2.5, Llama 3.2. The paper's rows are for GPT-4o-mini, so a different model hardly explains the gap to the paper. However, the paper does not give the version. We did not measure its other models. No model grades the answers. How capable the model is can affect the results.
+- **Models:** we used `gpt-4o-mini`. The paper uses GPT-4o-mini, GPT-4o, Qwen2.5, Llama 3.2. The paper's rows are for GPT-4o-mini, so a different model hardly explains the gap to the paper. However, the paper does not give the version. **OpenAI shuts down `gpt-4o-mini` on January 14, 2027 ([schedule](https://developers.openai.com/api/docs/deprecations)). After that, these scores cannot be measured again with the same model.** The examples below use `gpt-6-luna`. We did not measure it, and its results can differ. We did not measure its other models. No model grades the answers. How capable the model is can affect the results.
 - **Setup:** 3 conversations from LoCoMo, a benchmark of questions about long conversations. The paper does not print its answering prompt, so we used the prompt from the authors' code. The paper's score is closer to that of the authors' code with 40 to 50 retrieved notes, and its token count is closer to the one with 10. We do not know why. The memory was built once and queried on two days, one for each table.
 - **In the paper:** GPT-4o-mini on all of LoCoMo, values from version 11 on arXiv.
 - **Score:** F1 from 0 to 100. It measures how closely the words of the answer match the expected ones. The paper reports one F1 per question type. The first table shows their average, weighted by how many questions of each type we asked. Score differences are computed before rounding, so they can differ by 0.1 from what you get by subtracting the numbers in the tables.
@@ -107,7 +107,7 @@ from amem import AgenticMemory
 from amem.providers.openai_model import OpenAIModel
 from amem.providers.sentence_encoder import SentenceEncoder
 
-memory = AgenticMemory(OpenAIModel("gpt-4o-mini"), SentenceEncoder())
+memory = AgenticMemory(OpenAIModel("gpt-6-luna"), SentenceEncoder())
 memory.add("Nora says: I have started taking photos.", time="3 October, 2023")
 memory.add("Nora says: One of my photos won a prize!", time="14 November, 2023")
 print(memory.answer("Which hobby did Nora start?").text)
@@ -122,10 +122,10 @@ Run it:
 It prints:
 
 ```text
-I have started taking photos.
+Taking photos
 ```
 
-We ran this once with the real model from a fresh clone (`gpt-4o-mini` through the OpenAI API, 2026-12-30). Model output can differ from run to run. It also ran once with `claude-haiku-5-5` through the Claude API, with these lines instead: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())` Not tested: `codex exec` (`CodexModel`, requires the `codex` command, signed in), local and other models (`LiteLLMModel`, requires the `litellm` extra); `claude -p` (`ClaudeCodeModel`, requires the `claude` command, signed in). This example ran with it before the last changes. It has not been run since.
+We ran this once with the real model from a fresh clone (`gpt-6-luna` through the OpenAI API, 2027-01-01). Model output can differ from run to run. It also ran once with `claude-haiku-5-5` through the Claude API, with these lines instead: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())` Not tested: `codex exec` (`CodexModel`, requires the `codex` command, signed in), local and other models (`LiteLLMModel`, requires the `litellm` extra); `claude -p` (`ClaudeCodeModel`, requires the `claude` command, signed in). This example ran with it before the last changes. It has not been run since.
 
 The option that runs `claude -p` uses your own Claude sign-in. It is for personal research only: a product, a service or other people's requests need an API key ([terms](https://code.claude.com/docs/en/legal-and-compliance)). You can measure this again: Speed of adding and searching notes, with 10,000 notes. The commands and their cost are in [REPLICATION.md](REPLICATION.md#measure-again).
 
@@ -162,7 +162,7 @@ def chat(memory: AgenticMemory, question: str) -> str:
     return answer
 
 
-memory = AgenticMemory(OpenAIModel("gpt-4o-mini"), SentenceEncoder(), SqliteNoteStore("agent.db"))
+memory = AgenticMemory(OpenAIModel("gpt-6-luna"), SentenceEncoder(), SqliteNoteStore("agent.db"))
 chat(memory, "I have a border collie called Rex.")
 chat(memory, "What breed is my dog?")
 ```
@@ -186,7 +186,7 @@ Notes:
 
 - **Keep it after a restart:** `SqliteNoteStore` writes every note to the file immediately. When you open the same file again, the notes are still there. Several processes can use one file.
 - **Your own model:** pass another class from the [table of models](USING.md#models), or your own object with a `complete(request)` method.
-- **[`examples/agent_memory.py`](examples/agent_memory.py):** two functions for any agent: call `recall` before the answer and `store` after it. `store` calls the model up to 3 times and took 2 to 6 seconds with `gpt-4o-mini`, so run it where nobody has to wait for it.
+- **[`examples/agent_memory.py`](examples/agent_memory.py):** two functions for any agent: call `recall` before the answer and `store` after it. `store` calls the model up to 3 times and took 3 to 12 seconds in six calls with `gpt-6-luna`, so run it where nobody has to wait for it.
 - **[`examples/claude_code_hook.py`](examples/claude_code_hook.py):** calls these two functions from Claude Code hooks. The lookup adds 5 to 6 seconds to every prompt, because each hook starts a new process and loads the local model. [Setting it up](USING.md#agent). There is no MCP server.
 
 [USING.md](USING.md) has the details.
@@ -227,7 +227,7 @@ Notes:
   - (low) The paper asks for at least 3 keywords and 3 tags. This code accepts a reply with 1 or 2. **Why it is so:** `add` does not call the model again, so rejecting the reply would lose the turn. **What it means for you:** Such a note has fewer words that a search can match. In the memories that we measured, 65 of 1,297 notes had fewer than 3 of one kind.
   - (low) The paper prints six fields for the evolution reply. If the reply says not to evolve, this code accepts it without the other fields. **Why it is so:** Such a reply changes nothing, so the missing fields would not be used. A reply that says to evolve needs all six. **What it means for you:** None that we know of. The new note is stored, and the other notes do not change.
   - (low) The model that picks the links does not see the new note's tags. The paper wants links between notes that share attributes. **Why it is so:** The prompt printed in the paper has no field for these tags. Adding them would also change the prompt that we measured. **What it means for you:** The model can miss a connection that shows only in the tags. It still sees the content, keywords and context.
-- Since the last change of the code, real models were tried with the example above (`gpt-4o-mini` through the OpenAI API, `claude-haiku-5-5` through the Claude API), not with everything that the code can do.
+- Since the last change of the code, real models were tried with the example above (`gpt-6-luna` through the OpenAI API, `claude-haiku-5-5` through the Claude API), not with everything that the code can do.
 - None of the paper's 96 result rows was measured under the paper's conditions.
 - You cannot reproduce the F1 results with a command from this repository. The program that asked the questions is not included.
 - Linked notes do not count toward `k`, as in the paper. A question can therefore cost more tokens than the whole conversation, as it did above.

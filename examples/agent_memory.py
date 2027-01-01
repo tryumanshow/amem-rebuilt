@@ -10,7 +10,7 @@ from amem.providers.sentence_encoder import SentenceEncoder
 
 def open_agent_memory(file: Path) -> AgenticMemory:
     """Open the memory in a file, which keeps it after a restart. Choose your own model here."""
-    return AgenticMemory(OpenAIModel("gpt-4o-mini"), SentenceEncoder(), SqliteNoteStore(file))
+    return AgenticMemory(OpenAIModel("gpt-6-luna"), SentenceEncoder(), SqliteNoteStore(file))
 
 
 def recall(memory: AgenticMemory, question: str, max_characters: int = 8000) -> str:

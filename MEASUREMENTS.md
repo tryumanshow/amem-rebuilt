@@ -4,6 +4,7 @@ What was measured with a real model, and under which conditions. The page for a 
 
 The questions come from three conversations of [LoCoMo](https://github.com/snap-research/locomo) (CC BY-NC 4.0): conv-26, conv-30 and
 conv-49. The data is not part of this repository. The model is `gpt-4o-mini-2024-07-18` everywhere. It wrote the notes and answered.
+OpenAI shuts this model down on January 14, 2027 ([schedule](https://developers.openai.com/api/docs/deprecations)). After that, nobody can measure with it again. We measured no other model.
 
 F1 is the paper's: how far the words of the answer match the words of the expected answer, from 0 to 100. 389 of the 500 questions
 have an answer in the conversation. For the other 111 the right reply is that there is none, so the main numbers leave them out.

@@ -8,7 +8,7 @@
 
 | 모델 | 클래스 | 준비물 |
 |---|---|---|
-| GPT, OpenAI API | `openai_model.OpenAIModel("gpt-4o-mini")` | extra `openai`, `OPENAI_API_KEY` |
+| GPT, OpenAI API | `openai_model.OpenAIModel("gpt-6-luna")` | extra `openai`, `OPENAI_API_KEY` |
 | Claude, Claude API | `anthropic_model.AnthropicModel("claude-haiku-5-5")` | extra `anthropic`, `ANTHROPIC_API_KEY` |
 | Claude, 본인 로그인 | `claude_code_model.ClaudeCodeModel("claude-haiku-5-5")` | 로그인한 `claude` 명령 |
 | GPT, 본인 로그인 | `codex_model.CodexModel("gpt-6-sol")` | 로그인한 `codex` 명령 |
@@ -37,7 +37,7 @@ from amem.providers.sentence_encoder import SentenceEncoder
 
 def open_agent_memory(file: Path) -> AgenticMemory:
     """Open the memory in a file, which keeps it after a restart. Choose your own model here."""
-    return AgenticMemory(OpenAIModel("gpt-4o-mini"), SentenceEncoder(), SqliteNoteStore(file))
+    return AgenticMemory(OpenAIModel("gpt-6-luna"), SentenceEncoder(), SqliteNoteStore(file))
 
 
 def recall(memory: AgenticMemory, question: str, max_characters: int = 8000) -> str:
@@ -60,7 +60,7 @@ def store(memory: AgenticMemory, question: str, answer: str) -> None:
 ```
 
 - 답변 전에 `recall`을 부르고, 돌려받은 글을 프롬프트에 넣습니다. 언어 모델은 호출하지 않습니다. 계속 켜져 있는 프로그램에서는 0.04초 걸렸습니다.
-- 답변 후에 `store`를 부릅니다. `gpt-4o-mini`로 2~6초 걸렸으므로 백그라운드나 작업 큐에서 실행하세요.
+- 답변 후에 `store`를 부릅니다. `gpt-6-luna`로 6번 재 보니 3~12초 걸렸으므로 백그라운드나 작업 큐에서 실행하세요.
 - 질문과 맞는 노트는 연결된 노트를 함께 데려옵니다. `max_characters`가 프롬프트의 길이를 제한하고, 관련이 가장 적은 노트부터 뺍니다.
 - 별 내용이 없는 대화도 모두 저장합니다. 이런 노트가 방해가 되면 남길 만한 대화만 저장하세요.
 

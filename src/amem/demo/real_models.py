@@ -1,4 +1,4 @@
-"""`python -m amem.demo.real_models --model gpt-4o-mini`: the conversation of the demo with a real model."""
+"""`python -m amem.demo.real_models --model gpt-6-luna`: the conversation of the demo with a real model."""
 
 import argparse
 from collections.abc import Callable, Mapping
@@ -53,7 +53,7 @@ def run_with_scores(model: LanguageModel, encoder: TextEncoder, lexicon: Lexicon
 def main() -> None:
     """Read the name of the model from the command line and run the conversation with it."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", required=True, help="gpt-4o-mini, or with a provider: ollama_chat/llama3.2:1b")
+    parser.add_argument("--model", required=True, help="gpt-6-luna, or with a provider: ollama_chat/llama3.2:1b")
     parser.add_argument(
         "--via",
         choices=WAYS,
