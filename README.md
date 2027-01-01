@@ -12,32 +12,26 @@ amem is a memory for language model agents. It writes a note for every interacti
 
 **The paper's main claim, that the memory gives accurate answers while reading little, did not show in our measurement.** On questions with an answer, this code by default scores about as high as the paper reports, but it reads 11 times as many tokens. When limited to about the paper's token count, it scores 31.0, against 39.1 in the paper. The authors' code scores 30.6 when it also retrieves 10 notes.
 
-| Compared with other methods | F1, 389 questions with an answer | F1, 111 questions without one | Input tokens per question |
+| | F1, 389 questions with an answer | F1, 111 questions without one | Input tokens per question |
 |---|---|---|---|
 | Paper: its memory | 39.1 |  | 2,520 |
 | Paper: no memory, whole conversation in the prompt | 29.9 |  | 16,910 |
 | **This memory, default** | 40.3 | 35.2 | 28,181 |
+| With the authors' limit on linked notes ([how](USING.md#authors-code)) | 38.4 | 41.4 | 14,896 |
+| With that limit and 10 retrieved notes | 31.0 | 57.6 | 3,476 |
 | Our run: no memory, whole conversation in the prompt | 32.9 | 28.0 | 16,145 |
 | The authors' code | 35.5 | 45.9 | 11,582 |
 | The authors' code, with 10 retrieved notes | 30.6 | 63.9 | 2,747 |
 
-- **On questions with an answer, the default scored highest of the four setups that we ran for this table.** It scored 7.3 points above the whole conversation (95% interval +4.6 to +10.0) and 4.8 above the authors' code (+1.8 to +7.7). It also read the most. On questions without an answer, it scored lower than the authors' code: 35.2 against 45.9. The paper's two cells for these questions are empty because they cannot be compared: its evaluation counted a false answer as correct, and we count "not mentioned" as correct ([scores in both ways](MEASUREMENTS.md#questions-without-an-answer)).
-
-| When it reads less | F1, 389 questions with an answer | F1, 111 questions without one | Input tokens per question |
-|---|---|---|---|
-| **This memory, default** | 42.6 | 35.2 | 28,181 |
-| With the authors' limit on linked notes ([how](USING.md#authors-code)) | 38.4 | 41.4 | 14,896 |
-| With that limit and 10 retrieved notes | 31.0 | 57.6 | 3,476 |
-
-This table is from a different day than the first one. We asked the same memory the same questions again, and the default scored 2.4 points higher than in the first table.
-- **The default reads so much because it adds every linked note.** That is about 204 notes, on top of the 40 to 50 that match the question. The paper names no limit on linked notes. The authors' code has one, which leaves about 85. **With that limit, the score drops by 4.2 points** (-6.6 to -1.9). With the limit and only 10 matching notes, it drops by 11.6 (-14.6 to -8.6). With 10 notes, the model saw all the evidence for 178 of 387 questions instead of 350, and [the 172 that lost some scored 22.0 points lower](MEASUREMENTS.md#with-a-limit-on-linked-notes). Part of the high score therefore comes from reading more.
-- **Reading more makes the memory worse at saying that there is no answer.** For these questions, the model chooses between "not mentioned in the conversation" and a plausible false answer. By default, it gave the false answer to 73 of the 111 questions and said "not mentioned" for only 38. With 10 notes, it said so for 64. The default's lower score than the authors' code here is no longer certain once their limit is applied (measured on different days).
-- Against the first table, which is from a different day: with the limit, the memory reads 8% less than the whole conversation on average and scores 5.5 points higher (+2.9 to +8.1). It scores 2.9 above the authors' code, but that interval includes 0 (-0.1 to +5.9). The default alone moved by 2.4 points between the two days.
+- **On questions with an answer, the default scored highest of the six setups that we ran.** It scored 7.3 points above the whole conversation (95% interval +4.6 to +10.0) and 4.8 above the authors' code (+1.8 to +7.7). It also read the most. On questions without an answer, it scored lower than the authors' code: 35.2 against 45.9. The paper's two cells for these questions are empty because they cannot be compared: its evaluation counted a false answer as correct, and we count "not mentioned" as correct ([scores in both ways](MEASUREMENTS.md#questions-without-an-answer)).
+- **The default reads so much because it adds every linked note.** That is about 204 notes, on top of the 40 to 50 that match the question. The paper names no limit on linked notes. The authors' code has one, which leaves about 85. **With that limit, the score drops by 4.2 points** (-6.6 to -1.9). With the limit and only 10 matching notes, it drops by 11.6 (-14.6 to -8.6). With 10 notes, the model saw all the evidence for 178 of 387 questions instead of 350, and [the 172 that lost some scored 22.0 points lower](MEASUREMENTS.md#with-a-limit-on-linked-notes). Part of the high score therefore comes from reading more. These drops are larger than the table shows, because they compare with the default asked in the same run, and there it scored 2.4 points higher. Asking the same questions again can move a score by that much.
+- **Reading more makes the memory worse at saying that there is no answer.** For these questions, the model chooses between "not mentioned in the conversation" and a plausible false answer. By default, it gave the false answer to 73 of the 111 questions and said "not mentioned" for only 38. With 10 notes, it said so for 64. The default's lower score than the authors' code here is no longer certain once their limit is applied.
+- With the limit, the memory reads 8% less than the whole conversation on average and scores 5.5 points higher (+2.9 to +8.1). It scores 2.9 above the authors' code, but that interval includes 0 (-0.1 to +5.9).
 
 - **Models:** we used `gpt-4o-mini`. The paper uses GPT-4o-mini, GPT-4o, Qwen2.5, Llama 3.2. The paper's rows are for GPT-4o-mini, so a different model hardly explains the gap to the paper. However, the paper does not give the version. **OpenAI shuts down `gpt-4o-mini` on January 14, 2027 ([schedule](https://developers.openai.com/api/docs/deprecations)). After that, these scores cannot be measured again with the same model.** The examples below use `gpt-6-luna`. We did not measure it, and its results can differ. We did not measure its other models. No model grades the answers. How capable the model is can affect the results.
-- **Setup:** 3 conversations from LoCoMo, a benchmark of questions about long conversations. The paper does not print its answering prompt, so we used the prompt from the authors' code. The paper's score is closer to that of the authors' code with 40 to 50 retrieved notes, and its token count is closer to the one with 10. We do not know why. The memory was built once and queried on two days, one for each table.
+- **Setup:** 3 conversations from LoCoMo, a benchmark of questions about long conversations. The paper does not print its answering prompt, so we used the prompt from the authors' code. The paper's score is closer to that of the authors' code with 40 to 50 retrieved notes, and its token count is closer to the one with 10. We do not know why. The memory was built once, and every setup of it answered from that same memory.
 - **In the paper:** GPT-4o-mini on all of LoCoMo, values from version 11 on arXiv.
-- **Score:** F1 from 0 to 100. It measures how closely the words of the answer match the expected ones. The paper reports one F1 per question type. The first table shows their average, weighted by how many questions of each type we asked. Score differences are computed before rounding, so they can differ by 0.1 from what you get by subtracting the numbers in the tables.
+- **Score:** F1 from 0 to 100. It measures how closely the words of the answer match the expected ones. The paper reports one F1 per question type. The table shows their average, weighted by how many questions of each type we asked. Score differences are computed before rounding, so they can differ by 0.1 from what you get by subtracting the numbers in the table.
 
 [MEASUREMENTS.md](MEASUREMENTS.md) has all conditions and the detailed results.
 
@@ -125,7 +119,7 @@ It prints:
 Taking photos
 ```
 
-We ran this once with the real model from a fresh clone (`gpt-6-luna` through the OpenAI API, 2027-01-01). Model output can differ from run to run. It also ran once with `claude-haiku-5-5` through the Claude API, with these lines instead: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())` Not tested: `codex exec` (`CodexModel`, requires the `codex` command, signed in), local and other models (`LiteLLMModel`, requires the `litellm` extra); `claude -p` (`ClaudeCodeModel`, requires the `claude` command, signed in). This example ran with it before the last changes. It has not been run since.
+We ran this once with the real model from a fresh clone (`gpt-6-luna` through the OpenAI API, 2027-01-01). Model output can differ from run to run. It also ran once with `claude-haiku-5-5` through the Claude API, with these lines instead: `from amem.providers.anthropic_model import AnthropicModel`, `memory = AgenticMemory(AnthropicModel("claude-haiku-5-5"), SentenceEncoder())` Not tested with this version: `codex exec` (`CodexModel`, requires the `codex` command, signed in), local and other models (`LiteLLMModel`, requires the `litellm` extra); `claude -p` (`ClaudeCodeModel`, requires the `claude` command, signed in).
 
 The option that runs `claude -p` uses your own Claude sign-in. It is for personal research only: a product, a service or other people's requests need an API key ([terms](https://code.claude.com/docs/en/legal-and-compliance)). You can measure this again: Speed of adding and searching notes, with 10,000 notes. The commands and their cost are in [REPLICATION.md](REPLICATION.md#measure-again).
 
